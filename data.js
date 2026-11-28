@@ -94,7 +94,8 @@ const OUTFITS = [
     "desc": "핀스트라이프 점퍼스커트·더블 칼라 셔츠·로퍼",
     "prompt": "black pinstripe midi pinafore dress with wide shoulder straps and gently flared skirt and narrow black leather waist belt with small silver buckle, ivory long-sleeve blouse with layered pointed collar edged in black piping and short charcoal necktie at collar, black opaque tights, black chunky leather penny loafers, black simple leather shoulder bag",
     "keywords": "핀스트라이프 노트 가을 프레피 빈티지 프레피 핀스트라이프 점퍼스커트·더블 칼라 셔츠·로퍼 여성복 레퍼런스",
-    "image": "images/ww-036-reference.jpg"
+    "image": "images/ww-036-reference.jpg",
+    "trims": [{"label": "허리띠", "of": 0, "color": "black", "after": "narrow", "type": "belt"}]
   },
   {
     "id": "WW-037",

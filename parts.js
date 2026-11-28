@@ -83,7 +83,7 @@ const PART_TYPES = [
  ['hat','모자 / 헤어',/\b(?:beret|beanie|hat|cap|headband|earmuffs|hair ribbon|hair clips)\b/i]
 ];
 const PART_COLOR_WORDS = [...new Set([...COLOR_WORDS,...Object.values(PART_COLORS).map(c=>c[2]),'dusty blue','butter yellow','dark grey','light grey','grey','lavender','red','green','yellow','purple','orange','silver','gold'])].sort((a,b)=>b.length-a.length);
-/* trims: optional [{label, of: parent part index, color: color words used for the trim}] */
+/* trims: optional [{label, of: parent part index, color: trim color words, after: only mentions after this word, type: palette type}] */
 function garmentParts(prompt,trims=[]){
  const parts=[];
  // Keep offsets into the original prompt, including layered garments in one tag.
@@ -108,9 +108,10 @@ function garmentParts(prompt,trims=[]){
  for(const t of trims||[]){
   const parent=parts[t.of];if(!parent)continue;const ranges=[];
   const re=new RegExp('\\b'+t.color.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi');let m;
-  const tail=prompt.slice(parent.end,parent.phraseEnd);
-  while((m=re.exec(tail)))ranges.push([parent.end+m.index,parent.end+m.index+m[0].length]);
-  if(ranges.length)parts.push({id:'part-'+parts.length,type:'trim',label:t.label,noun:'trim',start:ranges[0][0],end:ranges[0][1],ranges,source:t.color,phrase:t.label});
+  let from=parent.end;if(t.after){const k=prompt.slice(from,parent.phraseEnd).indexOf(t.after);if(k<0)continue;from+=k;}
+  const tail=prompt.slice(from,parent.phraseEnd);
+  while((m=re.exec(tail)))ranges.push([from+m.index,from+m.index+m[0].length]);
+  if(ranges.length)parts.push({id:'part-'+parts.length,type:t.type||'trim',label:t.label,noun:'trim',start:ranges[0][0],end:ranges[0][1],ranges,source:t.color,phrase:t.label});
  }
  return parts;
 }
