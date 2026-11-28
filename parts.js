@@ -27,6 +27,9 @@ const PART_COLORS = {
 };
 /* Concept palettes: ordered from the style's signature tones to its accents. */
 const CONCEPT_PALETTES = {
+ '테일러드 프레피':['black','cobalt','ivory','wine','midnight','forest','charcoal','indigo','plum','burgundy','white','slate','cherry','navy'],
+ '세일러 프레피':['black','ivory','navy','white','wine','cherry','babyblue','midnight','forest','plum','cream','slate','burgundy','charcoal'],
+ '케이프 프레피':['ivory','cream','champagne','black','navy','wine','forest','babyblue','lilac','burgundy','camel','espresso','slate','plum'],
  '빈티지 프레피':['brown','navy','ivory','wine','forest','mint','cherry','slate','plum','cognac','skyblue','rust','cream','lilac'],
  '소프트 프레피':['skyblue','navy','cream','mint','babypink','lilac','cherry','cobalt','plum','white','pistachio','gray','wine'],
  '빈티지 로맨틱':['burgundy','cream','forest','brown','navy','rose','mint','plum','lilac','cognac','cherry','ivory','slate'],
@@ -55,11 +58,13 @@ const CONCEPT_PALETTES = {
  '클래식 프레피':['navy','burgundy','forest','cream','white','camel','gray','wine','babyblue','black','mustard','plum']
 };
 const CATEGORY_PALETTES = {'캐주얼·미니멀':'캐주얼','클래식·올드머니':'클래식','프레피':'프레피','스트리트·Y2K':'Y2K 스트리트웨어'};
+/* Styles whose palette is used as-is, without seasonal accents. */
+const FIXED_PALETTE_STYLES = ['테일러드 프레피','세일러 프레피','케이프 프레피'];
 const SEASON_ACCENTS = {
  '봄':['babypink','mint','yellow','babyblue','lilac','pistachio','peach'],
  '여름':['aqua','coral','lemon','skyblue','white','turquoise','lime'],
  '가을':['rust','mustard','cognac','wine','moss','terracotta'],
- '겨울':['midnight','oxblood','forest','cream','charcoal','silver']
+ '겨울':['midnight','oxblood','forest','cream','charcoal','slate']
 };
 const ACCESSORY_NEUTRALS = ['black','espresso','cognac','tan','white','ivory','burgundy','silver'];
 const LEG_NEUTRALS = ['white','black','cream','charcoal','gray','navy'];
@@ -103,7 +108,7 @@ function garmentParts(prompt){
 function partPalette(part,outfit){
  const unique=list=>[...new Set(list)].filter(k=>PART_COLORS[k]);
  const concept=CONCEPT_PALETTES[outfit.style]||CONCEPT_PALETTES[CATEGORY_PALETTES[outfit.category]]||CONCEPT_PALETTES['캐주얼'];
- const season=SEASON_ACCENTS[outfit.season]||[];
+ const season=FIXED_PALETTE_STYLES.includes(outfit.style)?[]:SEASON_ACCENTS[outfit.season]||[];
  // Signature tones stay first; the accent tail rotates per outfit and part for variety.
  const seed=[...(outfit.id+part.type+part.noun)].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7);
  const head=concept.slice(0,5),tail=unique([...concept.slice(5),...season]).filter(k=>!head.includes(k));
