@@ -83,7 +83,8 @@ const PART_TYPES = [
  ['hat','모자 / 헤어',/\b(?:beret|beanie|hat|cap|headband|earmuffs|hair ribbon|hair clips)\b/i]
 ];
 const PART_COLOR_WORDS = [...new Set([...COLOR_WORDS,...Object.values(PART_COLORS).map(c=>c[2]),'dusty blue','butter yellow','dark grey','light grey','grey','lavender','red','green','yellow','purple','orange','silver','gold'])].sort((a,b)=>b.length-a.length);
-function garmentParts(prompt){
+/* trims: optional [{label, of: parent part index, color: color words used for the trim}] */
+function garmentParts(prompt,trims=[]){
  const parts=[];
  // Keep offsets into the original prompt, including layered garments in one tag.
  const chunks=prompt.matchAll(/[^,]+/g);
@@ -96,13 +97,21 @@ function garmentParts(prompt){
    if(!hits.length)continue;
    const h=hits[0], prefix=s.slice(0,h.match.index),start=base,end=base+h.match.index;
    const source=(prefix.match(new RegExp('\\b('+PART_COLOR_WORDS.join('|')+')\\b','gi'))||[]).join(' / ');
-   parts.push({id:'part-'+parts.length,type:h.type,label:h.label,noun:h.match[0],start,end,source,phrase:s.trim()});
+   parts.push({id:'part-'+parts.length,type:h.type,label:h.label,noun:h.match[0],start,end,phraseEnd:base+s.length,source,phrase:s.trim()});
   }
  }
  // Distinguish repeated layers (outer shirt / undershirt, tights / leg warmers).
  const names={'cape':'케이프','dress':'원피스','sundress':'원피스','jacket':'재킷','blazer':'블레이저','coat':'코트','cardigan':'가디건','bolero':'볼레로','hoodie':'후디','vest':'베스트','sweater vest':'니트 베스트','t-shirt':'티셔츠','tee':'티셔츠','shirt':'셔츠','blouse':'블라우스','camisole':'캐미솔','camisoles':'캐미솔','tank top':'탱크톱','turtleneck':'터틀넥','sweater':'니트','polo':'폴로','undershirt':'이너','miniskirt':'미니스커트','skirt':'스커트','shorts':'반바지','pants':'팬츠','trousers':'슬랙스','jeans':'데님','chinos':'치노','socks':'양말','tights':'타이츠','leg warmers':'레그워머','belt':'벨트','scarf':'목도리','necktie':'넥타이','tie':'타이','headband':'헤어밴드','hair clips':'헤어핀','hair ribbon':'헤어리본'};
  const counts={};
  for(const p of parts){p.label=names[p.noun.toLowerCase()]||p.label;counts[p.label]=(counts[p.label]||0)+1;if(counts[p.label]>1)p.label+=' '+counts[p.label];}
+ // Trim parts (collar, ribbon, cuffs) recolor every mention of their color inside the parent garment's tag.
+ for(const t of trims||[]){
+  const parent=parts[t.of];if(!parent)continue;const ranges=[];
+  const re=new RegExp('\\b'+t.color.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','gi');let m;
+  const tail=prompt.slice(parent.end,parent.phraseEnd);
+  while((m=re.exec(tail)))ranges.push([parent.end+m.index,parent.end+m.index+m[0].length]);
+  if(ranges.length)parts.push({id:'part-'+parts.length,type:'trim',label:t.label,noun:'trim',start:ranges[0][0],end:ranges[0][1],ranges,source:t.color,phrase:t.label});
+ }
  return parts;
 }
 function partPalette(part,outfit){
@@ -125,15 +134,18 @@ function partPalette(part,outfit){
 }
 
 function partPrompt(prompt,parts,selections){
- let result=prompt;
- for(const p of [...parts].reverse()){
+ const edits=[];
+ for(const p of parts){
   const color=PART_COLORS[selections[p.id]];if(!color)continue;
+  if(p.ranges){for(const [start,end] of p.ranges)edits.push({start,end,text:color[2]});continue;}
   let prefix=prompt.slice(p.start,p.end);
   // Replace only the dominant color, preserving a second stripe/argyle color.
   const re=new RegExp('\\b('+PART_COLOR_WORDS.join('|')+')\\b','i');
   prefix=re.test(prefix)?prefix.replace(re,color[2]):color[2]+' '+prefix;
-  result=result.slice(0,p.start)+prefix+result.slice(p.end);
+  edits.push({start:p.start,end:p.end,text:prefix});
  }
+ let result=prompt;
+ for(const e of edits.sort((a,b)=>b.start-a.start))result=result.slice(0,e.start)+e.text+result.slice(e.end);
  return result;
 }
 

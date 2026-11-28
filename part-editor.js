@@ -74,7 +74,7 @@ const PartEditor = (()=>{
   for(const p of parts)if(PART_COLORS[saved.colors?.[p.id]])colors[p.id]=saved.colors[p.id];
  }
  function open(next){
-  const token=++revision;outfit=next;parts=garmentParts(next.prompt);colors={};masks={};labels=null;original=null;sourceImage=null;active=parts[0]?.id;loadFailed=false;
+  const token=++revision;outfit=next;parts=garmentParts(next.prompt,next.trims);colors={};masks={};labels=null;original=null;sourceImage=null;active=parts[0]?.id;loadFailed=false;
   el('compareOriginal').checked=false;renderRows();el('partRows').scrollTop=0;
   try{restore(JSON.parse(localStorage.getItem('wa-parts-'+next.id)||'null'));}catch{}
   el('editorVisual').hidden=!next.image;canvas.hidden=true;el('detailImage').hidden=!next.image;el('editorLoading').hidden=false;
@@ -82,7 +82,7 @@ const PartEditor = (()=>{
   if(!next.image)return;
   const img=new Image();
   const imageReady=new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});img.src=next.image;
-  Promise.all([imageReady,loadLabels('images/masks/'+next.id+'.png?v=20261129-review')]).then(([,lab])=>{
+  Promise.all([imageReady,loadLabels('images/masks/'+next.id+'.png?v=20261129-trim')]).then(([,lab])=>{
    if(token!==revision)return;sourceImage=img;w=Math.min(512,img.naturalWidth);h=Math.round(img.naturalHeight*w/img.naturalWidth);canvas.width=w;canvas.height=h;ctx.drawImage(img,0,0,w,h);
    try{original=ctx.getImageData(0,0,w,h);}catch{fail();return;}
    if(lab){labels=lab.l;LW=lab.W;LH=lab.H;parts.forEach((p,i)=>{const m=partAlpha(i,w,h);if(m)masks[p.id]=m;});}

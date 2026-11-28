@@ -81,7 +81,8 @@ const OUTFITS = [
     "desc": "깅엄 패딩·스카이블루 리본 칼라·퍼 트리밍 부츠",
     "prompt": "navy and gray small gingham padded jacket with oversized sky blue rounded collar and long narrow sky blue ribbon bow and turned-back sky blue cuffs and rounded gathered hem, light wash blue denim miniskirt with straight hem, charcoal ribbed tights, dark brown lace-up winter ankle boots with taupe faux-fur cuffs and black rubber soles",
     "keywords": "블루 체크 윈터 겨울 프레피 소프트 프레피 깅엄 패딩·스카이블루 리본 칼라·퍼 트리밍 부츠 여성복 레퍼런스",
-    "image": "images/ww-035-reference.jpg"
+    "image": "images/ww-035-reference.jpg",
+    "trims": [{"label": "칼라·리본·소매", "of": 0, "color": "sky blue"}]
   },
   {
     "id": "WW-036",
