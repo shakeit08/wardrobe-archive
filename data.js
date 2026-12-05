@@ -1,5 +1,173 @@
 const OUTFITS = [
   {
+    "id": "MW-048",
+    "name": "나이트 라이더",
+    "wardrobe": "men",
+    "season": "가을",
+    "category": "스트리트·Y2K",
+    "style": "바이커",
+    "desc": "레더 재킷·블랙 탱크·슬림 팬츠·롱부츠",
+    "prompt": "black worn leather biker jacket with asymmetric zipper and plain silver hardware, black ribbed tank top, black slim straight leather pants with black leather belt and rectangular silver buckle, black leather mid-calf motorcycle boots with chunky soles",
+    "keywords": "나이트 라이더 바이커 레더 재킷·블랙 탱크·슬림 팬츠·롱부츠",
+    "image": "images/mw-048-dec-reference.jpg"
+  },
+  {
+    "id": "MW-049",
+    "name": "페이즐리 라운지",
+    "wardrobe": "men",
+    "season": "가을",
+    "category": "클래식·올드머니",
+    "style": "빈티지 테일러링",
+    "desc": "토프 핀스트라이프 수트·오픈 셔츠·페이즐리 타이",
+    "prompt": "taupe relaxed pinstripe single-breasted blazer, white loose collared shirt with open top buttons and loosely knotted olive paisley necktie, black fine-knit crewneck t-shirt, taupe pinstripe pleated wide-leg trousers with brown leather belt, dark brown leather loafers",
+    "keywords": "페이즐리 라운지 빈티지 테일러링 토프 핀스트라이프 수트·오픈 셔츠·페이즐리 타이",
+    "image": "images/mw-049-dec-reference.jpg"
+  },
+  {
+    "id": "MW-050",
+    "name": "플라이트 클럽",
+    "wardrobe": "men",
+    "season": "가을",
+    "category": "캐주얼·미니멀",
+    "style": "아메리칸 캐주얼",
+    "desc": "올리브 항공 점퍼·라이트 데님·로퍼",
+    "prompt": "olive satin flight jacket with brown shearling collar and four small abstract embroidered patches without lettering, ivory plain crewneck t-shirt, light wash blue straight-leg jeans with dark brown leather belt, dark brown leather penny loafers",
+    "keywords": "플라이트 클럽 아메리칸 캐주얼 올리브 항공 점퍼·라이트 데님·로퍼",
+    "image": "images/mw-050-dec-reference.jpg"
+  },
+  {
+    "id": "MW-051",
+    "name": "아이보리 개러지",
+    "wardrobe": "men",
+    "season": "가을",
+    "category": "캐주얼·미니멀",
+    "style": "미니멀",
+    "desc": "아이보리 트러커·블랙 터틀넥·크롭 팬츠",
+    "prompt": "ivory boxy cotton trucker jacket with two chest flap pockets and dropped shoulders, black fine-knit turtleneck sweater, black straight cropped trousers with rolled cuffs and black leather belt, black leather chelsea ankle boots",
+    "keywords": "아이보리 개러지 미니멀 아이보리 트러커·블랙 터틀넥·크롭 팬츠",
+    "image": "images/mw-051-dec-reference.jpg"
+  },
+  {
+    "id": "MW-052",
+    "name": "코발트 언더레이어",
+    "wardrobe": "men",
+    "season": "봄",
+    "category": "스트리트·Y2K",
+    "style": "Y2K 스트리트웨어",
+    "desc": "그래픽 티·블랙 긴팔·블루 패치 데님",
+    "prompt": "black boxy short-sleeve t-shirt with small cobalt and gold abstract rectangular graphic without lettering, black fitted long-sleeve turtleneck shirt, washed black slim straight jeans with restrained ripped knee panels revealing cobalt blue fabric and cobalt web belt, black leather lace-up ankle boots",
+    "keywords": "코발트 언더레이어 Y2K 스트리트웨어 그래픽 티·블랙 긴팔·블루 패치 데님",
+    "image": "images/mw-052-dec-reference.jpg"
+  },
+  {
+    "id": "MW-053",
+    "name": "블루 시티보이",
+    "wardrobe": "men",
+    "season": "봄",
+    "category": "캐주얼·미니멀",
+    "style": "시티보이",
+    "desc": "네이비 가디건·블루 셔츠·크림 벌룬 치노",
+    "prompt": "navy oversized V-neck knit cardigan, sky blue relaxed cotton button-up shirt with long curved hem, white plain crewneck t-shirt, cream wide balloon chinos with deep pleats, taupe suede low-top sneakers",
+    "keywords": "블루 시티보이 시티보이 네이비 가디건·블루 셔츠·크림 벌룬 치노",
+    "image": "images/mw-053-dec-reference.jpg"
+  },
+  {
+    "id": "MW-054",
+    "name": "레드 위켄드",
+    "wardrobe": "men",
+    "season": "가을",
+    "category": "캐주얼·미니멀",
+    "style": "시티보이",
+    "desc": "브라운 레더·레드 니트·블루 데님",
+    "prompt": "dark brown relaxed leather blouson with pointed collar and straight zip front, red fine-knit crewneck sweater, ivory thin turtleneck shirt, medium wash blue loose straight-leg jeans, ivory low-top sneakers",
+    "keywords": "레드 위켄드 시티보이 브라운 레더·레드 니트·블루 데님",
+    "image": "images/mw-054-dec-reference.jpg"
+  },
+  {
+    "id": "MW-055",
+    "name": "월넛 케이블",
+    "wardrobe": "men",
+    "season": "겨울",
+    "category": "클래식·올드머니",
+    "style": "클래식 캐주얼",
+    "desc": "브라운 케이블 가디건·차콜 와이드 울 팬츠",
+    "prompt": "taupe cable-knit collared cardigan with dark brown buttons and relaxed sleeves, black plain crewneck sweater, gray pleated extra-wide wool trousers, black chunky leather derby shoes",
+    "keywords": "월넛 케이블 클래식 캐주얼 브라운 케이블 가디건·차콜 와이드 울 팬츠",
+    "image": "images/mw-055-dec-reference.jpg"
+  },
+  {
+    "id": "WW-039",
+    "name": "차콜 스노우",
+    "wardrobe": "women",
+    "season": "겨울",
+    "category": "캐주얼·미니멀",
+    "style": "소프트 Y2K",
+    "desc": "차콜 버튼 니트·블랙 미니·레그워머·윈터 부츠",
+    "prompt": "charcoal fuzzy knit sweater with short stand collar and two small pearl buttons and relaxed sleeves and brown narrow leather waist belt, black straight mid-thigh miniskirt, charcoal sheer tights, gray ribbed slouchy leg warmers, taupe suede mid-calf winter boots with small side buckle",
+    "keywords": "차콜 스노우 소프트 Y2K 차콜 버튼 니트·블랙 미니·레그워머·윈터 부츠",
+    "image": "images/ww-039-dec-reference.jpg"
+  },
+  {
+    "id": "WW-040",
+    "name": "모카 폴드오버",
+    "wardrobe": "women",
+    "season": "겨울",
+    "category": "프레피",
+    "style": "빈티지 프레피",
+    "desc": "폴드오버 니트·브라운 체크 미니·퍼 부츠",
+    "prompt": "taupe ribbed long-sleeve sweater with wide folded asymmetric shoulder collar and three small antique gold buttons at one side, dark brown tartan pleated mid-thigh miniskirt, charcoal opaque tights, cream ribbed slouchy leg warmers, dark brown suede ankle boots with brown faux-fur cuffs and small side buckles",
+    "keywords": "모카 폴드오버 빈티지 프레피 폴드오버 니트·브라운 체크 미니·퍼 부츠",
+    "image": "images/ww-040-dec-reference.jpg"
+  },
+  {
+    "id": "WW-041",
+    "name": "네이비 보우 클럽",
+    "wardrobe": "women",
+    "season": "가을",
+    "category": "프레피",
+    "style": "빈티지 프레피",
+    "desc": "네이비 가디건·화이트 보우·옐로 타탄 스커트",
+    "prompt": "navy relaxed knit cardigan with small pearl buttons, white collared blouse with broad soft white ribbon bow at neckline, mustard yellow and navy tartan pleated mid-thigh miniskirt, navy wool beret, black leather mary jane shoes with low block heels",
+    "keywords": "네이비 보우 클럽 빈티지 프레피 네이비 가디건·화이트 보우·옐로 타탄 스커트",
+    "image": "images/ww-041-dec-reference.jpg"
+  },
+  {
+    "id": "WW-042",
+    "name": "아이보리 서재",
+    "wardrobe": "women",
+    "season": "가을",
+    "category": "클래식·올드머니",
+    "style": "빈티지 로맨틱",
+    "desc": "크롭 베스트·아이보리 롱 원피스·T스트랩",
+    "prompt": "black waist-length V-neck tailored vest with four plain buttons, ivory long-sleeve cotton midi dress with small stand collar and soft gathered sleeves and full gently gathered skirt, ivory lace crew socks, black leather T-strap mary jane shoes with low block heels",
+    "keywords": "아이보리 서재 빈티지 로맨틱 크롭 베스트·아이보리 롱 원피스·T스트랩",
+    "image": "images/ww-042-dec-reference.jpg"
+  },
+  {
+    "id": "WW-043",
+    "name": "모카 실루엣",
+    "wardrobe": "women",
+    "season": "겨울",
+    "category": "클래식·올드머니",
+    "style": "페미닌",
+    "desc": "모카 터틀넥·브라운 플레어 미디·가죽 벨트",
+    "prompt": "taupe fine-knit long-sleeve turtleneck sweater, dark brown high-waisted gently flared midi skirt with wide brown leather belt and small antique gold buckle, dark brown leather ankle boots with modest block heels, chocolate brown compact structured leather handbag",
+    "keywords": "모카 실루엣 페미닌 모카 터틀넥·브라운 플레어 미디·가죽 벨트",
+    "image": "images/ww-043-dec-reference.jpg"
+  },
+  {
+    "id": "WW-044",
+    "name": "그린 플로럴 살롱",
+    "wardrobe": "women",
+    "season": "가을",
+    "category": "클래식·올드머니",
+    "style": "빈티지 로맨틱",
+    "desc": "그린 플로럴 셔츠·블랙 버튼 스커트·베레모",
+    "prompt": "forest green floral long-sleeve blouse with small cream and muted rose flowers and wide white pointed collar and wide white cuffs, black A-line above-knee corduroy skirt with five small antique gold floral buttons down the front, black wool beret, black leather mary jane shoes with low block heels",
+    "keywords": "그린 플로럴 살롱 빈티지 로맨틱 그린 플로럴 셔츠·블랙 버튼 스커트·베레모",
+    "image": "images/ww-044-dec-reference.jpg"
+  },
+  {
     "id": "MW-044",
     "wardrobe": "men",
     "name": "블루 애프터이미지",
@@ -82,7 +250,13 @@ const OUTFITS = [
     "prompt": "navy and gray small gingham padded jacket with oversized sky blue rounded collar and long narrow sky blue ribbon bow and turned-back sky blue cuffs and rounded gathered hem, light wash blue denim miniskirt with straight hem, charcoal ribbed tights, dark brown lace-up winter ankle boots with taupe faux-fur cuffs and black rubber soles",
     "keywords": "블루 체크 윈터 겨울 프레피 소프트 프레피 깅엄 패딩·스카이블루 리본 칼라·퍼 트리밍 부츠 여성복 레퍼런스",
     "image": "images/ww-035-reference.jpg",
-    "trims": [{"label": "칼라·리본·소매", "of": 0, "color": "sky blue"}]
+    "trims": [
+      {
+        "label": "칼라·리본·소매",
+        "of": 0,
+        "color": "sky blue"
+      }
+    ]
   },
   {
     "id": "WW-036",
@@ -95,7 +269,15 @@ const OUTFITS = [
     "prompt": "black pinstripe midi pinafore dress with wide shoulder straps and gently flared skirt and narrow black leather waist belt with small silver buckle, ivory long-sleeve blouse with layered pointed collar edged in black piping and short charcoal necktie at collar, black opaque tights, black chunky leather penny loafers, black simple leather shoulder bag",
     "keywords": "핀스트라이프 노트 가을 프레피 빈티지 프레피 핀스트라이프 점퍼스커트·더블 칼라 셔츠·로퍼 여성복 레퍼런스",
     "image": "images/ww-036-reference.jpg",
-    "trims": [{"label": "허리띠", "of": 0, "color": "black", "after": "narrow", "type": "belt"}]
+    "trims": [
+      {
+        "label": "허리띠",
+        "of": 0,
+        "color": "black",
+        "after": "narrow",
+        "type": "belt"
+      }
+    ]
   },
   {
     "id": "WW-037",

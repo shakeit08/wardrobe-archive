@@ -27,6 +27,9 @@ const PART_COLORS = {
 };
 /* Concept palettes: ordered from the style's signature tones to its accents. */
 const CONCEPT_PALETTES = {
+ '시티보이':['navy','red','skyblue','cream','brown','forest','mint','cobalt','mustard','rust','plum','white','orange','slate'],
+ '바이커':['black','charcoal','wine','cobalt','espresso','cherry','forest','silver','ivory','plum','mint','navy'],
+ '빈티지 테일러링':['taupe','olive','ivory','brown','navy','wine','forest','mint','mustard','rose','slate','cognac'],
  '테일러드 프레피':['black','cobalt','ivory','wine','midnight','forest','charcoal','indigo','plum','burgundy','white','slate','cherry','navy'],
  '세일러 프레피':['black','ivory','navy','white','wine','cherry','babyblue','midnight','forest','plum','cream','slate','burgundy','charcoal'],
  '케이프 프레피':['ivory','cream','champagne','black','navy','wine','forest','babyblue','lilac','burgundy','camel','espresso','slate','plum'],
@@ -172,3 +175,4 @@ function tintPixels(source,mask,hex){
  }
  return output;
 }
+
