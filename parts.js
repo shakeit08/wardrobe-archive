@@ -161,11 +161,14 @@ function tintPixels(source,mask,hex){
  const bins=new Float32Array(4096);let count=0;
  for(let i=0;i<mask.length;i++)if(mask[i]>127){const k=i*4;bins[(source[k]>>4)<<8|(source[k+1]>>4)<<4|source[k+2]>>4]+=1;count++;}
  if(!count)return output;
- let best=0;for(let i=1;i<4096;i++)if(bins[i]>bins[best])best=i;
- const c0=[(best>>8&15)*16+8,(best>>4&15)*16+8,(best&15)*16+8];
  const dist=(k,c,cl)=>{const l=lumOf(k);return Math.sqrt(((source[k]-l)-(c[0]-cl))**2+((source[k+1]-l)-(c[1]-cl))**2+((source[k+2]-l)-(c[2]-cl))**2+(.45*(l-cl))**2);};
- let c0l=.2126*c0[0]+.7152*c0[1]+.0722*c0[2],sum=[0,0,0],n=0;
- for(let i=0;i<mask.length;i++)if(mask[i]>127){const k=i*4;if(dist(k,c0,c0l)<40){sum[0]+=source[k];sum[1]+=source[k+1];sum[2]+=source[k+2];n++;}}
+ // The dominant tone is the candidate whose whole tone family covers the most pixels,
+ // so glossy leather (spread over many shades) beats a small flat area such as an insole.
+ const top=[...bins.keys()].filter(i=>bins[i]).sort((a,b)=>bins[b]-bins[a]).slice(0,6);
+ let c0,c0l,sum,n=-1;
+ for(const b of top){const c=[(b>>8&15)*16+8,(b>>4&15)*16+8,(b&15)*16+8],cl=.2126*c[0]+.7152*c[1]+.0722*c[2],s=[0,0,0];let m=0;
+  for(let i=0;i<mask.length;i++)if(mask[i]>127){const k=i*4;if(dist(k,c,cl)<40){s[0]+=source[k];s[1]+=source[k+1];s[2]+=source[k+2];m++;}}
+  if(m>n*1.05){n=m;sum=s;c0=c;c0l=cl;}}
  const anchor=n?sum.map(v=>v/n):c0,al=.2126*anchor[0]+.7152*anchor[1]+.0722*anchor[2],tl=.2126*target[0]+.7152*target[1]+.0722*target[2];
  for(let i=0;i<mask.length;i++)if(mask[i]){const k=i*4,lum=lumOf(k),delta=lum-al,d=dist(k,anchor,al);
   const near=d<=40?1:d>=90?0:1-(d-40)/50,a=mask[i]/255*near;if(!a)continue;
