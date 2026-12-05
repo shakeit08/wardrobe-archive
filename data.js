@@ -19,9 +19,10 @@ const OUTFITS = [
     "category": "클래식·올드머니",
     "style": "빈티지 테일러링",
     "desc": "토프 핀스트라이프 수트·오픈 셔츠·페이즐리 타이",
-    "prompt": "taupe relaxed pinstripe single-breasted blazer, white loose collared shirt with open top buttons and loosely knotted olive paisley necktie, black fine-knit crewneck t-shirt, taupe pinstripe pleated wide-leg trousers with brown leather belt, dark brown leather loafers",
+    "prompt": "taupe relaxed pinstripe single-breasted blazer, white loose collared shirt with open top buttons and loosely knotted olive paisley necktie, taupe pinstripe pleated wide-leg trousers with brown leather belt, dark brown leather loafers",
     "keywords": "페이즐리 라운지 빈티지 테일러링 토프 핀스트라이프 수트·오픈 셔츠·페이즐리 타이",
-    "image": "images/mw-049-dec-reference.jpg"
+    "image": "images/mw-049-dec-a.jpg",
+    "variants": [{"label": "셔츠·타이", "image": "images/mw-049-dec-a.jpg", "prompt": "taupe relaxed pinstripe single-breasted blazer, white loose collared shirt with open top buttons and loosely knotted olive paisley necktie, taupe pinstripe pleated wide-leg trousers with brown leather belt, dark brown leather loafers"}, {"label": "티셔츠", "image": "images/mw-049-dec-b.jpg", "prompt": "taupe relaxed pinstripe single-breasted blazer, black fine-knit crewneck t-shirt, taupe pinstripe pleated wide-leg trousers with brown leather belt, dark brown leather loafers", "mask": "MW-049-b"}]
   },
   {
     "id": "MW-050",
@@ -55,9 +56,10 @@ const OUTFITS = [
     "category": "스트리트·Y2K",
     "style": "Y2K 스트리트웨어",
     "desc": "그래픽 티·블랙 긴팔·블루 패치 데님",
-    "prompt": "black boxy short-sleeve t-shirt with small cobalt and gold abstract rectangular graphic without lettering, black fitted long-sleeve turtleneck shirt, washed black slim straight jeans with restrained ripped knee panels revealing cobalt blue fabric and cobalt web belt, black leather lace-up ankle boots",
+    "prompt": "black boxy short-sleeve t-shirt with small cobalt and gold abstract rectangular graphic without lettering, washed black slim straight jeans with restrained ripped knee panels revealing cobalt blue fabric and cobalt web belt, black leather lace-up ankle boots",
     "keywords": "코발트 언더레이어 Y2K 스트리트웨어 그래픽 티·블랙 긴팔·블루 패치 데님",
-    "image": "images/mw-052-dec-reference.jpg"
+    "image": "images/mw-052-dec-a.jpg",
+    "variants": [{"label": "그래픽 티", "image": "images/mw-052-dec-a.jpg", "prompt": "black boxy short-sleeve t-shirt with small cobalt and gold abstract rectangular graphic without lettering, washed black slim straight jeans with restrained ripped knee panels revealing cobalt blue fabric and cobalt web belt, black leather lace-up ankle boots"}, {"label": "터틀넥", "image": "images/mw-052-dec-b.jpg", "prompt": "black fitted long-sleeve turtleneck shirt, washed black slim straight jeans with restrained ripped knee panels revealing cobalt blue fabric and cobalt web belt, black leather lace-up ankle boots", "mask": "MW-052-b"}]
   },
   {
     "id": "MW-053",
@@ -67,9 +69,10 @@ const OUTFITS = [
     "category": "캐주얼·미니멀",
     "style": "시티보이",
     "desc": "네이비 가디건·블루 셔츠·크림 벌룬 치노",
-    "prompt": "navy oversized V-neck knit cardigan, sky blue relaxed cotton button-up shirt with long curved hem, white plain crewneck t-shirt, cream wide balloon chinos with deep pleats, taupe suede low-top sneakers",
+    "prompt": "navy oversized V-neck knit cardigan, sky blue relaxed cotton button-up shirt with long curved hem, cream wide balloon chinos with deep pleats, taupe suede low-top sneakers",
     "keywords": "블루 시티보이 시티보이 네이비 가디건·블루 셔츠·크림 벌룬 치노",
-    "image": "images/mw-053-dec-reference.jpg"
+    "image": "images/mw-053-dec-a.jpg",
+    "variants": [{"label": "셔츠", "image": "images/mw-053-dec-a.jpg", "prompt": "navy oversized V-neck knit cardigan, sky blue relaxed cotton button-up shirt with long curved hem, cream wide balloon chinos with deep pleats, taupe suede low-top sneakers"}, {"label": "티셔츠", "image": "images/mw-053-dec-b.jpg", "prompt": "navy oversized V-neck knit cardigan, white plain crewneck t-shirt, cream wide balloon chinos with deep pleats, taupe suede low-top sneakers", "mask": "MW-053-b"}]
   },
   {
     "id": "MW-054",
@@ -79,9 +82,10 @@ const OUTFITS = [
     "category": "캐주얼·미니멀",
     "style": "시티보이",
     "desc": "브라운 레더·레드 니트·블루 데님",
-    "prompt": "dark brown relaxed leather blouson with pointed collar and straight zip front, red fine-knit crewneck sweater, ivory thin turtleneck shirt, medium wash blue loose straight-leg jeans, ivory low-top sneakers",
+    "prompt": "dark brown relaxed leather blouson with pointed collar and straight zip front, red fine-knit crewneck sweater, medium wash blue loose straight-leg jeans, ivory low-top sneakers",
     "keywords": "레드 위켄드 시티보이 브라운 레더·레드 니트·블루 데님",
-    "image": "images/mw-054-dec-reference.jpg"
+    "image": "images/mw-054-dec-a.jpg",
+    "variants": [{"label": "니트", "image": "images/mw-054-dec-a.jpg", "prompt": "dark brown relaxed leather blouson with pointed collar and straight zip front, red fine-knit crewneck sweater, medium wash blue loose straight-leg jeans, ivory low-top sneakers"}, {"label": "터틀넥", "image": "images/mw-054-dec-b.jpg", "prompt": "dark brown relaxed leather blouson with pointed collar and straight zip front, ivory thin turtleneck shirt, medium wash blue loose straight-leg jeans, ivory low-top sneakers", "mask": "MW-054-b"}]
   },
   {
     "id": "MW-055",

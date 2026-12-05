@@ -76,13 +76,13 @@ const PartEditor = (()=>{
  function open(next){
   const token=++revision;outfit=next;parts=garmentParts(next.prompt,next.trims);colors={};masks={};labels=null;original=null;sourceImage=null;active=parts[0]?.id;loadFailed=false;
   el('compareOriginal').checked=false;renderRows();el('partRows').scrollTop=0;
-  try{restore(JSON.parse(localStorage.getItem('wa-parts-'+next.id)||'null'));}catch{}
+  try{restore(JSON.parse(localStorage.getItem('wa-parts-'+(next.mask||next.id))||'null'));}catch{}
   el('editorVisual').hidden=!next.image;canvas.hidden=true;el('detailImage').hidden=!next.image;el('editorLoading').hidden=false;
   status('색을 탭하면 사진에 바로 입혀져요.');update();
   if(!next.image)return;
   const img=new Image();
   const imageReady=new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;});img.src=next.image;
-  Promise.all([imageReady,loadLabels('images/masks/'+next.id+'.png?v=20261129-belt2')]).then(([,lab])=>{
+  Promise.all([imageReady,loadLabels('images/masks/'+(next.mask||next.id)+'.png?v=20261205-tops')]).then(([,lab])=>{
    if(token!==revision)return;sourceImage=img;w=Math.min(512,img.naturalWidth);h=Math.round(img.naturalHeight*w/img.naturalWidth);canvas.width=w;canvas.height=h;ctx.drawImage(img,0,0,w,h);
    try{original=ctx.getImageData(0,0,w,h);}catch{fail();return;}
    if(lab){labels=lab.l;LW=lab.W;LH=lab.H;parts.forEach((p,i)=>{const m=partAlpha(i,w,h);if(m)masks[p.id]=m;});}
@@ -97,7 +97,7 @@ const PartEditor = (()=>{
   else{active=b.dataset.part;update();}};
  el('compareOriginal').onchange=()=>draw(true);
  el('resetParts').onclick=()=>{colors={};el('compareOriginal').checked=false;update(true);status('원본으로 돌아왔어요. 저장된 조합도 바꾸려면 조합 저장을 눌러 주세요.');};
- el('saveCombination').onclick=()=>{try{localStorage.setItem('wa-parts-'+outfit.id,JSON.stringify({version:2,prompt:outfit.prompt,colors}));status('이 브라우저에 색상 조합을 저장했어요. 다시 열어도 유지돼요.');}catch{status('브라우저 저장 공간이 부족해요. 이미지를 다운로드해서 보관해 주세요.');}};
+ el('saveCombination').onclick=()=>{try{localStorage.setItem('wa-parts-'+(outfit.mask||outfit.id),JSON.stringify({version:2,prompt:outfit.prompt,colors}));status('이 브라우저에 색상 조합을 저장했어요. 다시 열어도 유지돼요.');}catch{status('브라우저 저장 공간이 부족해요. 이미지를 다운로드해서 보관해 주세요.');}};
  el('exportColors').onclick=async()=>{
   const painted=changed().filter(p=>hasMask(p.id));if(!original||!painted.length||!labels)return;
   const token=revision,img=sourceImage,filename=outfit.id+'-custom.png',list=painted.map(p=>({index:parts.indexOf(p),hex:PART_COLORS[colors[p.id]][1]}));

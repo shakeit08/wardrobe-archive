@@ -20,4 +20,8 @@ function pngLabels(file){const b=fs.readFileSync(file);let i=8,w,h,ct,idat=[];wh
 for(const o of OUTFITS){if(!o.image)continue;const file='images/masks/'+o.id+'.png';assert(fs.existsSync(file),file);const m=pngLabels(file),n=garmentParts(o.prompt,o.trims).length;assert.equal(m.w,1024);assert.equal(m.h,1536);
  for(const l of Object.keys(m.counts).map(Number))assert(l<=n,o.id+' label '+l);
  for(let k=1;k<=n;k++)assert((m.counts[k]||0)>m.w*m.h*.001,o.id+' part '+(k-1)+' missing');}
+let variantCount=0;for(const o of OUTFITS){if(!o.variants)continue;assert.equal(o.variants[0].image,o.image);assert.equal(o.variants[0].prompt,o.prompt);
+ for(const v of o.variants){variantCount++;assert(fs.existsSync(v.image),v.image);const ps=garmentParts(v.prompt,o.trims);assert.equal(ps.filter(p=>p.type==='top').length,1,o.id+' '+v.label);
+  const m=pngLabels('images/masks/'+(v.mask||o.id)+'.png');for(const l of Object.keys(m.counts).map(Number))assert(l<=ps.length);for(let k=1;k<=ps.length;k++)assert((m.counts[k]||0)>m.w*m.h*.001,o.id+' '+v.label+' part '+k);}}
+assert.equal(variantCount,8);
 console.log('PASS: 59 outfit parsers, independent layers, trim/hardware protection, original restore, mask-only shading, 59 preset masks');
