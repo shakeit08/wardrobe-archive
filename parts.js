@@ -28,14 +28,14 @@ const PART_COLORS = {
 /* Concept palettes: ordered from the style's signature tones to its accents. */
 const CONCEPT_PALETTES = {
  '시티보이':['navy','red','skyblue','cream','brown','forest','mint','cobalt','mustard','rust','plum','white','orange','slate'],
- '바이커':['black','charcoal','wine','cobalt','espresso','cherry','forest','silver','ivory','plum','mint','navy'],
- '빈티지 테일러링':['taupe','olive','ivory','brown','navy','wine','forest','mint','mustard','rose','slate','cognac'],
+ '바이커':['black','charcoal','wine','cobalt','espresso','cherry','forest','silver','ivory','plum','ash','navy'],
+ '빈티지 테일러링':['taupe','olive','ivory','brown','navy','wine','forest','camel','mustard','rose','slate','cognac'],
  '테일러드 프레피':['black','cobalt','ivory','wine','midnight','forest','charcoal','indigo','plum','burgundy','white','slate','cherry','navy'],
  '세일러 프레피':['black','ivory','navy','white','wine','cherry','babyblue','midnight','forest','plum','cream','slate','burgundy','charcoal'],
  '케이프 프레피':['ivory','cream','champagne','black','navy','wine','forest','babyblue','lilac','burgundy','camel','espresso','slate','plum'],
- '빈티지 프레피':['brown','navy','ivory','wine','forest','mint','cherry','slate','plum','cognac','skyblue','rust','cream','lilac'],
+ '빈티지 프레피':['brown','navy','ivory','wine','forest','camel','cherry','slate','plum','cognac','skyblue','rust','cream','lilac'],
  '소프트 프레피':['skyblue','navy','cream','mint','babypink','lilac','cherry','cobalt','plum','white','pistachio','gray','wine'],
- '빈티지 로맨틱':['burgundy','cream','forest','brown','navy','rose','mint','plum','lilac','cognac','cherry','ivory','slate'],
+ '빈티지 로맨틱':['burgundy','cream','forest','brown','navy','rose','pink','plum','lilac','cognac','cherry','ivory','slate'],
  '페미닌':['rose','ivory','navy','plum','mint','skyblue','cherry','lilac','cream','wine','peach','pistachio','cobalt','babypink'],
  '긱시크 프레피':['forest','wine','mustard','navy','cream','camel','cognac','moss','oatmeal','slate','charcoal','rust','plum','babyblue','teal'],
  '맥블링 Y2K':['hotpink','babypink','babyblue','lilac','aqua','lime','lemon','white','silver','champagne','gold','purple','coral','turquoise','cherry','black'],
@@ -129,7 +129,7 @@ function partPalette(part,outfit){
  let keys=unique([...head,...rotated]);
  if(/jeans|denim/i.test(part.noun+' '+part.phrase)&&part.type==='bottom')keys=unique([...DENIM_WASHES,...keys]);
  else if(['shoes','belt','bag'].includes(part.type)){
-  const earthy=concept.some(k=>['brown','camel','cognac','espresso','tan','khaki','sand'].includes(k));
+  const earthy=outfit.style==='페미닌'||concept.some(k=>['brown','camel','cognac','espresso','tan','khaki','sand'].includes(k));
   const fits=ACCESSORY_NEUTRALS.filter(k=>['black','white'].includes(k)||concept.includes(k)||(earthy&&['espresso','cognac','tan'].includes(k)));
   keys=unique([...fits.slice(0,5),...keys]);
  }
