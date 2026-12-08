@@ -1,5 +1,77 @@
 const OUTFITS = [
 {
+  "id": "WW-045",
+  "name": "아이보리 트위드 프린세스",
+  "wardrobe": "women",
+  "season": "봄",
+  "category": "클래식·올드머니",
+  "style": "페미닌",
+  "desc": "아이보리 트위드 재킷·블러시 실크 블라우스·플레어 스커트",
+  "prompt": "ivory cropped collarless tweed jacket with gold-rimmed pearl buttons, pale blush sleeveless silk blouse, ivory softly flared knee-length skirt, nude pink low-heeled slingback shoes",
+  "keywords": "아이보리 트위드 프린세스 아이보리 트위드 재킷·블러시 실크 블라우스·플레어 스커트 현대 공주님 프린세스 여성복 페미닌 올드머니",
+  "image": "images/ww-045-princess.jpg"
+},
+{
+  "id": "WW-046",
+  "name": "블루 리본 티타임",
+  "wardrobe": "women",
+  "season": "봄",
+  "category": "클래식·올드머니",
+  "style": "페미닌",
+  "desc": "하늘색 리본 블라우스·아이보리 플리츠·메리제인",
+  "prompt": "powder blue silk long-sleeve blouse with softly tied neck bow, ivory high-waisted pleated midi skirt, cream low-heeled Mary Jane shoes, cream structured top-handle handbag",
+  "keywords": "블루 리본 티타임 하늘색 리본 블라우스·아이보리 플리츠·메리제인 현대 공주님 프린세스 여성복 페미닌 올드머니",
+  "image": "images/ww-046-princess.jpg"
+},
+{
+  "id": "WW-047",
+  "name": "블러시 펄 가디건",
+  "wardrobe": "women",
+  "season": "가을",
+  "category": "클래식·올드머니",
+  "style": "페미닌",
+  "desc": "핑크 진주 가디건·흰 캐미솔·크림 미디 스커트",
+  "prompt": "blush pink fine-knit cardigan with small pearl buttons, white plain camisole, cream straight midi skirt, ivory low-heeled almond-toe pumps",
+  "keywords": "블러시 펄 가디건 핑크 진주 가디건·흰 캐미솔·크림 미디 스커트 현대 공주님 프린세스 여성복 페미닌 올드머니",
+  "image": "images/ww-047-princess.jpg"
+},
+{
+  "id": "WW-048",
+  "name": "로즈 윈터 프린세스",
+  "wardrobe": "women",
+  "season": "겨울",
+  "category": "클래식·올드머니",
+  "style": "페미닌",
+  "desc": "오트밀 벨티드 코트·아이보리 터틀넥·로즈 스커트",
+  "prompt": "light oatmeal long tailored wool wrap coat with matching waist belt, ivory fine knit turtleneck sweater, dusty rose A-line midi skirt, dark chocolate brown knee-high leather boots with low block heels",
+  "keywords": "로즈 윈터 프린세스 오트밀 벨티드 코트·아이보리 터틀넥·로즈 스커트 현대 공주님 프린세스 여성복 페미닌 올드머니",
+  "image": "images/ww-048-princess.jpg"
+},
+{
+  "id": "WW-049",
+  "name": "샴페인 새틴 이브닝",
+  "wardrobe": "women",
+  "season": "가을",
+  "category": "클래식·올드머니",
+  "style": "페미닌",
+  "desc": "아이보리 보트넥 니트·샴페인 새틴 스커트·슬링백",
+  "prompt": "pearl ivory boat-neck long-sleeve fine-knit top, champagne satin bias-cut midi skirt, nude beige kitten-heel slingback shoes, pearl ivory structured leather handbag",
+  "keywords": "샴페인 새틴 이브닝 아이보리 보트넥 니트·샴페인 새틴 스커트·슬링백 현대 공주님 프린세스 여성복 페미닌 올드머니",
+  "image": "images/ww-049-princess.jpg"
+},
+{
+  "id": "WW-050",
+  "name": "화이트 가든 드레스",
+  "wardrobe": "women",
+  "season": "봄",
+  "category": "클래식·올드머니",
+  "style": "페미닌",
+  "desc": "화이트 스퀘어넥 원피스·블루 크롭 가디건·메리제인",
+  "prompt": "white cotton midi dress with modest square neckline and short puff sleeves and defined waist, pale blue cropped fine-knit cardigan with pearl buttons, ivory low-heeled Mary Jane shoes",
+  "keywords": "화이트 가든 드레스 화이트 스퀘어넥 원피스·블루 크롭 가디건·메리제인 현대 공주님 프린세스 여성복 페미닌 올드머니",
+  "image": "images/ww-050-princess.jpg"
+},
+{
   "id": "MW-059",
   "name": "아이보리 더블 재킷",
   "wardrobe": "men",
