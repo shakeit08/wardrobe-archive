@@ -10,6 +10,10 @@ const rgba=new Uint8ClampedArray([100,80,80,255,110,90,90,255,250,250,250,255,10
  const out=partPrompt(o.prompt,p,{[t.id]:'cherry',[p[0].id]:'cream'});assert(out.startsWith('cream and gray small gingham padded jacket with oversized cherry red rounded collar and long narrow cherry red ribbon bow and turned-back cherry red cuffs'),out);assert(!out.includes('sky blue'));}
 {const o=OUTFITS.find(o=>o.id==='WW-036'),p=garmentParts(o.prompt,o.trims),b=p.at(-1);assert.equal(b.label,'허리띠');assert.equal(b.ranges.length,1);
  const out=partPrompt(o.prompt,p,{[b.id]:'cognac'});assert(out.startsWith('black pinstripe midi pinafore dress with wide shoulder straps and gently flared skirt and narrow cognac brown leather waist belt'),out);}
+{const o=OUTFITS.find(o=>o.id==='WW-046'),p=garmentParts(o.prompt,o.trims);assert.equal(p.map(x=>x.type).join(),'top,bottom,shoes,bag');}
+{const o=OUTFITS.find(o=>o.id==='WW-047');assert.equal(garmentParts(o.prompt,o.trims).at(-1).type,'shoes');}
+{const o=OUTFITS.find(o=>o.id==='MW-060'),p=garmentParts(o.prompt,o.trims);assert(partPrompt(o.prompt,p,{[p[0].id]:'navy'}).startsWith('navy silk open-collar'));}
+for(const o of OUTFITS)if(o.palette)for(const part of garmentParts(o.prompt,o.trims))assert(partPalette(part,o).length>=12,o.id);
 s='white and navy low-top sneakers';assert.equal(garmentParts(s)[0].type,'shoes');
 // Preset masks: one label PNG per outfit with an image; labels map to parser order.
 const zlib=require('node:zlib');

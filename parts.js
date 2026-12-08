@@ -23,6 +23,8 @@ const PART_COLORS = {
  midnight:['미드나이트','#1e2233','midnight navy'], wine:['와인','#5a1f2d','wine red'], oxblood:['옥스블러드','#4a1820','oxblood'],
  cherry:['체리 레드','#b3122e','cherry red'], rose:['로즈','#d77a91','rose pink'], babypink:['베이비 핑크','#f4c6d3','baby pink'],
  peach:['피치','#f6b896','peach'], lilac:['라일락','#c9b3e0','lilac'], plum:['플럼','#5e3553','plum'],
+ blush:['블러시 핑크','#efc6c3','blush pink'], nude:['누드 베이지','#e2c3a9','nude beige'], powderblue:['파우더 블루','#b9cde3','powder blue'],
+ pearl:['펄 아이보리','#efe9df','pearl ivory'], mauve:['모브','#b07f86','mauve'],
  lightwash:['라이트 워시','#a3bdd6','light wash blue'], midwash:['미디엄 워시','#5d7fa6','medium wash blue'], darkwash:['다크 워시','#2c3c5a','dark wash indigo']
 };
 /* Concept palettes: ordered from the style's signature tones to its accents. */
@@ -30,6 +32,9 @@ const CONCEPT_PALETTES = {
  '시티보이':['navy','red','skyblue','cream','brown','forest','mint','cobalt','mustard','rust','plum','white','orange','slate'],
  '바이커':['black','charcoal','wine','cobalt','espresso','cherry','forest','silver','ivory','plum','ash','navy'],
  '빈티지 테일러링':['taupe','olive','ivory','brown','navy','wine','forest','camel','mustard','rose','slate','cognac'],
+ '프린세스':['ivory','blush','powderblue','champagne','pearl','babypink','lilac','cream','pink','mauve','green','oatmeal','navy','burgundy','babyblue','rose'],
+ '프린스':['ivory','navy','cream','babyblue','lightgray','camel','oatmeal','charcoal','gray','slate','forest','burgundy','cobalt','champagne','taupe','espresso','midnight','sand'],
+ '모던 남성':['navy','ivory','charcoal','oatmeal','taupe','cobalt','forest','olive','camel','slate','espresso','black','sand','babyblue','rust'],
  '테일러드 프레피':['black','cobalt','ivory','wine','midnight','forest','charcoal','indigo','plum','burgundy','white','slate','cherry','navy'],
  '세일러 프레피':['black','ivory','navy','white','wine','cherry','babyblue','midnight','forest','plum','cream','slate','burgundy','charcoal'],
  '케이프 프레피':['ivory','cream','champagne','black','navy','wine','forest','babyblue','lilac','burgundy','camel','espresso','slate','plum'],
@@ -62,7 +67,9 @@ const CONCEPT_PALETTES = {
 };
 const CATEGORY_PALETTES = {'캐주얼·미니멀':'캐주얼','클래식·올드머니':'클래식','프레피':'프레피','스트리트·Y2K':'Y2K 스트리트웨어'};
 /* Styles whose palette is used as-is, without seasonal accents. */
-const FIXED_PALETTE_STYLES = ['테일러드 프레피','세일러 프레피','케이프 프레피'];
+const FIXED_PALETTE_STYLES = ['테일러드 프레피','세일러 프레피','케이프 프레피','프린세스','프린스','모던 남성'];
+/* Leather/shoe tones shown first for shoes, belts and bags of a palette. */
+const ACCESSORY_PALETTES = {'프린세스':['ivory','nude','blush','cream','champagne','black','espresso','tan']};
 const SEASON_ACCENTS = {
  '봄':['babypink','mint','yellow','babyblue','lilac','pistachio','peach'],
  '여름':['aqua','coral','lemon','skyblue','white','turquoise','lime'],
@@ -76,16 +83,16 @@ const PART_TYPES = [
  ['dress','원피스',/\b(?:dress(?!\s+shoes\b)|sundress)\b/i],
  ['outer','재킷 / 아우터',/\b(?:jacket|blazer|coat|blouson|suit|cape)\b/i],
  ['layer','가디건 / 레이어',/\b(?:cardigan|bolero|(?:sweater )?vest|hoodie)\b/i],
- ['top','상의',/\b(?:t-shirt|tee|shirt|blouse|camisoles?|tank top|turtleneck|sweater|sweatshirt|jersey|polo|undershirt|(?<![-\w])top)\b/i],
+ ['top','상의',/\b(?:t-shirt|tee|shirt|blouse|camisoles?|tank top|turtleneck|sweater|sweatshirt|jersey|polo|undershirt|(?<![-\w])top(?!-handle))\b/i],
  ['bottom','하의',/\b(?:miniskirt|skirt|shorts|pants|trousers|jeans|chinos)\b/i],
- ['shoes','신발',/\b(?:boots|sneakers|loafers|brogues|shoes|sandals|flats|heels)\b/i],
+ ['shoes','신발',/\b(?:boots|sneakers|loafers|brogues|shoes|sandals|flats|heels|pumps)\b/i],
  ['leg','양말 / 레그웨어',/\b(?:socks|tights|thighhighs|leg warmers)\b/i],
  ['bag','가방',/\b(?:bag|handbag|backpack|satchel|purse)\b/i],
  ['scarf','목도리 / 타이',/\b(?:scarf|necktie|tie|choker)\b/i],
  ['belt','벨트',/\bbelt\b/i],
  ['hat','모자 / 헤어',/\b(?:beret|beanie|hat|cap|headband|earmuffs|hair ribbon|hair clips)\b/i]
 ];
-const PART_COLOR_WORDS = [...new Set([...COLOR_WORDS,...Object.values(PART_COLORS).map(c=>c[2]),'dusty blue','butter yellow','dark grey','light grey','grey','lavender','red','green','yellow','purple','orange','silver','gold'])].sort((a,b)=>b.length-a.length);
+const PART_COLOR_WORDS = [...new Set([...COLOR_WORDS,...Object.values(PART_COLORS).map(c=>c[2]),'dusty blue','butter yellow','pale blush','blush','pearl gray','medium gray','royal blue','nude pink','dusty rose','pale sky blue','light oatmeal','dark chocolate brown','dark grey','light grey','grey','lavender','red','green','yellow','purple','orange','silver','gold'])].sort((a,b)=>b.length-a.length);
 /* trims: optional [{label, of: parent part index, color: trim color words, after: only mentions after this word, type: palette type}] */
 function garmentParts(prompt,trims=[]){
  const parts=[];
@@ -120,16 +127,17 @@ function garmentParts(prompt,trims=[]){
 }
 function partPalette(part,outfit){
  const unique=list=>[...new Set(list)].filter(k=>PART_COLORS[k]);
- const concept=CONCEPT_PALETTES[outfit.style]||CONCEPT_PALETTES[CATEGORY_PALETTES[outfit.category]]||CONCEPT_PALETTES['캐주얼'];
- const season=FIXED_PALETTE_STYLES.includes(outfit.style)?[]:SEASON_ACCENTS[outfit.season]||[];
+ const style=outfit.palette||outfit.style,concept=CONCEPT_PALETTES[style]||CONCEPT_PALETTES[CATEGORY_PALETTES[outfit.category]]||CONCEPT_PALETTES['캐주얼'];
+ const season=FIXED_PALETTE_STYLES.includes(style)?[]:SEASON_ACCENTS[outfit.season]||[];
  // Signature tones stay first; the accent tail rotates per outfit and part for variety.
  const seed=[...(outfit.id+part.type+part.noun)].reduce((n,c)=>(n*31+c.charCodeAt(0))>>>0,7);
  const head=concept.slice(0,5),tail=unique([...concept.slice(5),...season]).filter(k=>!head.includes(k));
  const shift=tail.length?seed%tail.length:0,rotated=[...tail.slice(shift),...tail.slice(0,shift)];
  let keys=unique([...head,...rotated]);
  if(/jeans|denim/i.test(part.noun+' '+part.phrase)&&part.type==='bottom')keys=unique([...DENIM_WASHES,...keys]);
+ else if(['shoes','belt','bag'].includes(part.type)&&ACCESSORY_PALETTES[style])keys=unique([...ACCESSORY_PALETTES[style],...keys]);
  else if(['shoes','belt','bag'].includes(part.type)){
-  const earthy=outfit.style==='페미닌'||concept.some(k=>['brown','camel','cognac','espresso','tan','khaki','sand'].includes(k));
+  const earthy=style==='페미닌'||concept.some(k=>['brown','camel','cognac','espresso','tan','khaki','sand'].includes(k));
   const fits=ACCESSORY_NEUTRALS.filter(k=>['black','white'].includes(k)||concept.includes(k)||(earthy&&['espresso','cognac','tan'].includes(k)));
   keys=unique([...fits.slice(0,5),...keys]);
  }

@@ -9,7 +9,8 @@ const OUTFITS = [
   "desc": "아이보리 트위드 재킷·블러시 실크 블라우스·플레어 스커트",
   "prompt": "ivory cropped collarless tweed jacket with gold-rimmed pearl buttons, pale blush sleeveless silk blouse, ivory softly flared knee-length skirt, nude pink low-heeled slingback shoes",
   "keywords": "아이보리 트위드 프린세스 아이보리 트위드 재킷·블러시 실크 블라우스·플레어 스커트 현대 공주님 프린세스 여성복 페미닌 올드머니",
-  "image": "images/ww-045-princess.jpg"
+  "image": "images/ww-045-princess.jpg",
+    "palette": "프린세스"
 },
 {
   "id": "WW-046",
@@ -21,7 +22,8 @@ const OUTFITS = [
   "desc": "하늘색 리본 블라우스·아이보리 플리츠·메리제인",
   "prompt": "powder blue silk long-sleeve blouse with softly tied neck bow, ivory high-waisted pleated midi skirt, cream low-heeled Mary Jane shoes, cream structured top-handle handbag",
   "keywords": "블루 리본 티타임 하늘색 리본 블라우스·아이보리 플리츠·메리제인 현대 공주님 프린세스 여성복 페미닌 올드머니",
-  "image": "images/ww-046-princess.jpg"
+  "image": "images/ww-046-princess.jpg",
+    "palette": "프린세스"
 },
 {
   "id": "WW-047",
@@ -33,7 +35,8 @@ const OUTFITS = [
   "desc": "핑크 진주 가디건·흰 캐미솔·크림 미디 스커트",
   "prompt": "blush pink fine-knit cardigan with small pearl buttons, white plain camisole, cream straight midi skirt, ivory low-heeled almond-toe pumps",
   "keywords": "블러시 펄 가디건 핑크 진주 가디건·흰 캐미솔·크림 미디 스커트 현대 공주님 프린세스 여성복 페미닌 올드머니",
-  "image": "images/ww-047-princess.jpg"
+  "image": "images/ww-047-princess.jpg",
+    "palette": "프린세스"
 },
 {
   "id": "WW-048",
@@ -45,7 +48,8 @@ const OUTFITS = [
   "desc": "오트밀 벨티드 코트·아이보리 터틀넥·로즈 스커트",
   "prompt": "light oatmeal long tailored wool wrap coat with matching waist belt, ivory fine knit turtleneck sweater, dusty rose A-line midi skirt, dark chocolate brown knee-high leather boots with low block heels",
   "keywords": "로즈 윈터 프린세스 오트밀 벨티드 코트·아이보리 터틀넥·로즈 스커트 현대 공주님 프린세스 여성복 페미닌 올드머니",
-  "image": "images/ww-048-princess.jpg"
+  "image": "images/ww-048-princess.jpg",
+    "palette": "프린세스"
 },
 {
   "id": "WW-049",
@@ -57,7 +61,8 @@ const OUTFITS = [
   "desc": "아이보리 보트넥 니트·샴페인 새틴 스커트·슬링백",
   "prompt": "pearl ivory boat-neck long-sleeve fine-knit top, champagne satin bias-cut midi skirt, nude beige kitten-heel slingback shoes, pearl ivory structured leather handbag",
   "keywords": "샴페인 새틴 이브닝 아이보리 보트넥 니트·샴페인 새틴 스커트·슬링백 현대 공주님 프린세스 여성복 페미닌 올드머니",
-  "image": "images/ww-049-princess.jpg"
+  "image": "images/ww-049-princess.jpg",
+    "palette": "프린세스"
 },
 {
   "id": "WW-050",
@@ -69,7 +74,8 @@ const OUTFITS = [
   "desc": "화이트 스퀘어넥 원피스·블루 크롭 가디건·메리제인",
   "prompt": "white cotton midi dress with modest square neckline and short puff sleeves and defined waist, pale blue cropped fine-knit cardigan with pearl buttons, ivory low-heeled Mary Jane shoes",
   "keywords": "화이트 가든 드레스 화이트 스퀘어넥 원피스·블루 크롭 가디건·메리제인 현대 공주님 프린세스 여성복 페미닌 올드머니",
-  "image": "images/ww-050-princess.jpg"
+  "image": "images/ww-050-princess.jpg",
+    "palette": "프린세스"
 },
 {
   "id": "MW-059",
@@ -81,7 +87,8 @@ const OUTFITS = [
   "desc": "아이보리 더블 재킷·하늘색 셔츠·네이비 슬랙스",
   "prompt": "ivory tailored double-breasted blazer with six small gold buttons and shaped waist, pale sky blue cotton collared shirt, navy straight tailored trousers, dark brown leather penny loafers",
   "keywords": "아이보리 더블 재킷 아이보리 더블 재킷·하늘색 셔츠·네이비 슬랙스 현대 왕자님 귀공자 남캐 사복 올드머니",
-  "image": "images/mw-059-prince.jpg"
+  "image": "images/mw-059-prince.jpg",
+    "palette": "프린스"
 },
 {
   "id": "MW-060",
@@ -93,7 +100,8 @@ const OUTFITS = [
   "desc": "진주빛 실크 셔츠·블랙 하이웨이스트 슬랙스·실버 체인",
   "prompt": "pearl gray silk open-collar long-sleeve shirt, black high-waisted pleated tailored trousers, black leather loafers, delicate silver chain necklace",
   "keywords": "실크 셔츠 나이트 진주빛 실크 셔츠·블랙 하이웨이스트 슬랙스·실버 체인 현대 왕자님 귀공자 남캐 사복 올드머니",
-  "image": "images/mw-060-prince.jpg"
+  "image": "images/mw-060-prince.jpg",
+    "palette": "프린스"
 },
 {
   "id": "MW-061",
@@ -105,7 +113,8 @@ const OUTFITS = [
   "desc": "배색 니트 재킷·흰 셔츠·크림 팬츠",
   "prompt": "navy knit cardigan with thin ivory piping and small gold buttons, white cotton collared shirt, cream straight tailored trousers, dark brown suede loafers",
   "keywords": "네이비 니트 귀공자 배색 니트 재킷·흰 셔츠·크림 팬츠 현대 왕자님 귀공자 남캐 사복 올드머니",
-  "image": "images/mw-061-prince.jpg"
+  "image": "images/mw-061-prince.jpg",
+    "palette": "프린스"
 },
 {
   "id": "MW-062",
@@ -117,7 +126,8 @@ const OUTFITS = [
   "desc": "라이트그레이 벨티드 롱코트·아이보리 터틀넥·첼시 부츠",
   "prompt": "light gray long wool wrap coat with matching waist belt, ivory fine knit turtleneck sweater, charcoal tailored trousers, black leather Chelsea ankle boots",
   "keywords": "롱코트 프린스 라이트그레이 벨티드 롱코트·아이보리 터틀넥·첼시 부츠 현대 왕자님 귀공자 남캐 사복 올드머니",
-  "image": "images/mw-062-prince.jpg"
+  "image": "images/mw-062-prince.jpg",
+    "palette": "프린스"
 },
 {
   "id": "MW-063",
@@ -129,7 +139,8 @@ const OUTFITS = [
   "desc": "크림 싱글 수트·연블루 오픈칼라 셔츠·로퍼",
   "prompt": "cream tailored single-breasted blazer with tonal buttons, pale blue open-collar cotton shirt, cream pleated straight tailored trousers, dark brown leather loafers",
   "keywords": "화이트 수트 데이 크림 싱글 수트·연블루 오픈칼라 셔츠·로퍼 현대 왕자님 귀공자 남캐 사복 올드머니",
-  "image": "images/mw-063-prince.jpg"
+  "image": "images/mw-063-prince.jpg",
+    "palette": "프린스"
 },
 {
   "id": "MW-064",
@@ -142,6 +153,7 @@ const OUTFITS = [
   "prompt": "white cotton long-sleeve collared shirt with royal blue silk neck scarf tied at collar, medium gray double-pleated high-waisted tailored trousers, black leather loafers",
   "keywords": "블루 스카프 셔츠 흰 셔츠·블루 실크 스카프·그레이 투턱 슬랙스 현대 왕자님 귀공자 남캐 사복 올드머니",
   "image": "images/mw-064-prince.jpg",
+    "palette": "프린스",
   "trims": [
     {
       "label": "실크 스카프",
@@ -161,7 +173,8 @@ const OUTFITS = [
   "desc": "코발트 오픈칼라 니트 폴로·아이보리 투턱 슬랙스·브라운 로퍼",
   "prompt": "cobalt blue short-sleeve open-collar knit polo shirt, ivory double-pleated relaxed tailored trousers, dark brown leather penny loafers",
   "keywords": "코발트 오프듀티 올드머니 코발트 오픈칼라 니트 폴로·아이보리 투턱 슬랙스·브라운 로퍼 남성복 남캐 현대 사복",
-  "image": "images/mw-056-modern.jpg"
+  "image": "images/mw-056-modern.jpg",
+    "palette": "모던 남성"
 },
 {
   "id": "MW-057",
@@ -173,7 +186,8 @@ const OUTFITS = [
   "desc": "아이보리 스웨이드 블루종·네이비 티셔츠·차콜 슬랙스",
   "prompt": "ivory suede zip blouson jacket with pointed collar, navy crewneck t-shirt, charcoal straight tailored trousers, black leather penny loafers",
   "keywords": "아이보리 블루종 미니멀 아이보리 스웨이드 블루종·네이비 티셔츠·차콜 슬랙스 남성복 남캐 현대 사복",
-  "image": "images/mw-057-modern.jpg"
+  "image": "images/mw-057-modern.jpg",
+    "palette": "모던 남성"
 },
 {
   "id": "MW-058",
@@ -185,7 +199,8 @@ const OUTFITS = [
   "desc": "크림 투웨이 집업 가디건·흰 티셔츠·인디고 데님",
   "prompt": "cream two-way zip knit cardigan with stand collar, white plain crewneck t-shirt, dark indigo straight-leg jeans, white minimal leather sneakers",
   "keywords": "크림 집업 니트 클래식 캐주얼 크림 투웨이 집업 가디건·흰 티셔츠·인디고 데님 남성복 남캐 현대 사복",
-  "image": "images/mw-058-modern.jpg"
+  "image": "images/mw-058-modern.jpg",
+    "palette": "모던 남성"
 },
   {
     "id": "MW-048",
