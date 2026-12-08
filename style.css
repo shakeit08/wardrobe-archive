@@ -9,8 +9,8 @@ body[data-wardrobe="women"]{--ink:#45343f;--accent:#795368;--highlight:#99627e;-
 
 body{transition:color .3s}
 .wardrobeBar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
-#wardrobeTabs{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr;width:324px;padding:5px;border:1px solid #deddd6;border-radius:999px;background:#eeede7;box-shadow:inset 0 2px 5px #26332c08}
-#wardrobeTabs::before{content:"";position:absolute;z-index:0;pointer-events:none;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/2);border-radius:999px;background:var(--accent);box-shadow:0 3px 9px #26332c24,inset 0 1px 0 #ffffff20;transform:translateX(0);transition:transform .38s cubic-bezier(.22,1,.36,1),background .3s}
+#wardrobeTabs{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1fr 1fr;width:468px;padding:5px;border:1px solid #deddd6;border-radius:999px;background:#eeede7;box-shadow:inset 0 2px 5px #26332c08}
+#wardrobeTabs::before{content:"";position:absolute;z-index:0;pointer-events:none;left:5px;top:5px;bottom:5px;width:calc((100% - 10px)/3);border-radius:999px;background:var(--accent);box-shadow:0 3px 9px #26332c24,inset 0 1px 0 #ffffff20;transform:translateX(0);transition:transform .38s cubic-bezier(.22,1,.36,1),background .3s}
 body[data-wardrobe="women"] #wardrobeTabs::before{transform:translateX(100%)}
 #wardrobeTabs button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;min-height:50px;padding:12px 22px;border:0;border-radius:999px;background:transparent;color:#6c6b66;font-weight:600;font-size:14px;letter-spacing:.1px;transition:color .22s;-webkit-tap-highlight-color:transparent}
 #wardrobeTabs button[aria-selected="true"]{color:#fff}
@@ -19,7 +19,7 @@ body[data-wardrobe="women"] #wardrobeTabs::before{transform:translateX(100%)}
 #wardrobeTabs button[aria-selected="true"] span{background:#ffffff26}
 #wardrobeLabel{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
 .quiet{color:var(--ink)}#styles button.active{color:var(--accent)}.secondary{color:var(--accent)}#empty button{color:var(--accent);border-color:var(--accent)}body[data-wardrobe="women"] textarea{background:var(--soft);color:var(--ink)}
-@media(max-width:600px){.wardrobeBar{display:block;margin-bottom:18px}#wardrobeTabs{width:100%;max-width:360px}#wardrobeTabs button{padding:12px 15px}#wardrobeLabel{margin:12px 0 0;font-size:9px}.wordmark{letter-spacing:.8px}header{gap:12px}h1{font-size:40px}}
+@media(max-width:600px){.wardrobeBar{display:block;margin-bottom:18px}#wardrobeTabs{width:100%;max-width:468px}#wardrobeTabs button{padding:12px 15px}#wardrobeLabel{margin:12px 0 0;font-size:9px}.wordmark{letter-spacing:.8px}header{gap:12px}h1{font-size:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .promptOnly{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;height:100%;padding:26px;text-align:left;background:var(--soft);color:var(--ink)}
@@ -100,3 +100,30 @@ button:disabled{cursor:not-allowed;opacity:.45}#exportHelp{font-size:10px;line-h
 .variantSwitch div{display:flex;flex:1;padding:3px;border:1px solid #d8d2c8;border-radius:99px;background:#f3f1ec}
 .variantSwitch button{flex:1;min-height:34px;padding:6px 12px;border:0;border-radius:99px;background:none;color:var(--muted);font-size:12px;transition:background .15s,color .15s}
 .variantSwitch button[aria-pressed="true"]{background:var(--accent);color:#fff;font-weight:600}
+
+/* Similar-look pairs */
+body[data-wardrobe="pairs"]{--ink:#33404d;--accent:#6c8299;--highlight:#7b93ad;--soft:#e8edf2;--muted:#66778a}
+body[data-wardrobe="pairs"] #wardrobeTabs::before{transform:translateX(200%)}
+.pairsIntro{margin:6px 0 22px}.pairsIntro[hidden]{display:none}
+.pairsIntro h2{margin:0;font-size:30px;font-weight:600;letter-spacing:-1.2px}
+.pairsIntro p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+#grid.pairGrid{grid-template-columns:repeat(2,1fr);gap:22px}
+.pairCard{display:flex;flex-direction:column;border:1px solid #dedad2;border-radius:18px;background:#fffdf9;overflow:hidden;min-width:0}
+.pairImages{display:grid;grid-template-columns:1fr 1fr;background:#f3efe8}
+.pairImages .imageButton{display:block;padding:0;border:0;background:none;cursor:pointer;overflow:hidden}
+.pairImages .imageButton+.imageButton{border-left:1px solid #e4dfd6}
+.pairImages img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pairMeta{display:flex;align-items:center;gap:12px;padding:16px 20px 0}
+.pairBadge{flex:none;padding:5px 12px;border-radius:99px;background:var(--soft);color:var(--muted);font-size:11px}
+.pairMeta h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pairDots{display:flex;gap:5px;flex:none}.pairDots i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px #0000001a}
+.pairSave{margin-left:auto;flex:none;width:36px;height:36px;padding:0;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.pairSave.selected{color:var(--highlight)}
+.pairDesc{margin:8px 20px 0;font-size:12px;line-height:1.6;color:var(--muted)}
+.pairLinks{display:grid;grid-template-columns:1fr 1fr;margin:14px 20px 0;border-top:1px solid #e6e1d8}
+.pairLinks button{min-height:48px;border:0;background:none;color:var(--ink);font-size:13px;cursor:pointer}
+.pairLinks button+button{border-left:1px solid #e6e1d8}
+.pairLinks button span{margin-left:4px}
+@media(hover:hover){.pairImages .imageButton:hover img{transform:scale(1.03)}.pairLinks button:hover{color:var(--accent)}}
+@media(max-width:700px){#grid.pairGrid{grid-template-columns:1fr;gap:16px}.pairMeta{padding:14px 16px 0;gap:9px}.pairMeta h2{font-size:17px}.pairDesc{margin:6px 16px 0}.pairLinks{margin:12px 16px 0}.pairsIntro h2{font-size:24px}#wardrobeTabs button{padding:12px 8px;font-size:13px;gap:6px}}
+#seasons[hidden],.subtoolbar[hidden]{display:none!important}
