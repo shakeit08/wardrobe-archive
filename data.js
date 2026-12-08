@@ -1,4 +1,40 @@
 const OUTFITS = [
+{
+  "id": "MW-056",
+  "name": "코발트 오프듀티",
+  "wardrobe": "men",
+  "season": "여름",
+  "category": "클래식·올드머니",
+  "style": "올드머니",
+  "desc": "코발트 오픈칼라 니트 폴로·아이보리 투턱 슬랙스·브라운 로퍼",
+  "prompt": "cobalt blue short-sleeve open-collar knit polo shirt, ivory double-pleated relaxed tailored trousers, dark brown leather penny loafers",
+  "keywords": "코발트 오프듀티 올드머니 코발트 오픈칼라 니트 폴로·아이보리 투턱 슬랙스·브라운 로퍼 남성복 남캐 현대 사복",
+  "image": "images/mw-056-modern.jpg"
+},
+{
+  "id": "MW-057",
+  "name": "아이보리 블루종",
+  "wardrobe": "men",
+  "season": "봄",
+  "category": "캐주얼·미니멀",
+  "style": "미니멀",
+  "desc": "아이보리 스웨이드 블루종·네이비 티셔츠·차콜 슬랙스",
+  "prompt": "ivory suede zip blouson jacket with pointed collar, navy crewneck t-shirt, charcoal straight tailored trousers, black leather penny loafers",
+  "keywords": "아이보리 블루종 미니멀 아이보리 스웨이드 블루종·네이비 티셔츠·차콜 슬랙스 남성복 남캐 현대 사복",
+  "image": "images/mw-057-modern.jpg"
+},
+{
+  "id": "MW-058",
+  "name": "크림 집업 니트",
+  "wardrobe": "men",
+  "season": "가을",
+  "category": "캐주얼·미니멀",
+  "style": "클래식 캐주얼",
+  "desc": "크림 투웨이 집업 가디건·흰 티셔츠·인디고 데님",
+  "prompt": "cream two-way zip knit cardigan with stand collar, white plain crewneck t-shirt, dark indigo straight-leg jeans, white minimal leather sneakers",
+  "keywords": "크림 집업 니트 클래식 캐주얼 크림 투웨이 집업 가디건·흰 티셔츠·인디고 데님 남성복 남캐 현대 사복",
+  "image": "images/mw-058-modern.jpg"
+},
   {
     "id": "MW-048",
     "name": "나이트 라이더",
