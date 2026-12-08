@@ -14,5 +14,6 @@ const PAIRS = [
  {id:'PAIR-12',name:'리비에라 리넨',men:'MW-033',women:'WW-005',season:'여름',colors:['#cdb690','#ece5d5'],desc:'샌드 베이지 리넨 셔츠와 아이보리 리넨으로 맞춘 휴양지 룩'},
  {id:'PAIR-13',name:'캐시미어 위켄드',men:'MW-032',women:'WW-006',season:'가을',colors:['#efe3c8','#9c8b7a'],desc:'크림 캐시미어 니트와 토프 주름 팬츠를 같이 고른 주말'},
  {id:'PAIR-14',name:'개러지 나이트',men:'MW-022',women:'WW-016',season:'가을',colors:['#27272c','#55555e'],desc:'낡은 블랙 가죽 재킷과 빛바랜 그래픽 티의 인디 슬리즈'},
- {id:'PAIR-15',name:'벨루어 VIP',men:'MW-019',women:'WW-007',season:'겨울',colors:['#5a1f2d','#c58e9c'],desc:'큐빅 장식 벨루어 트레이닝 세트를 버건디와 핑크로 나눈 맥블링'}
+ {id:'PAIR-15',name:'벨루어 VIP',men:'MW-019',women:'WW-007',season:'겨울',colors:['#5a1f2d','#c58e9c'],desc:'큐빅 장식 벨루어 트레이닝 세트를 버건디와 핑크로 나눈 맥블링'},
+ {id:'PAIR-16',name:'네이비 니트 클럽',men:'MW-053',women:'WW-041',season:'봄',colors:['#33415e','#7fb6e3'],desc:'네이비 니트 가디건에 흰·하늘 셔츠, 각자 시티보이와 프레피로 푼 데일리'}
 ];
