@@ -1,5 +1,85 @@
 const OUTFITS = [
 {
+  "id": "MW-059",
+  "name": "아이보리 더블 재킷",
+  "wardrobe": "men",
+  "season": "봄",
+  "category": "클래식·올드머니",
+  "style": "올드머니",
+  "desc": "아이보리 더블 재킷·하늘색 셔츠·네이비 슬랙스",
+  "prompt": "ivory tailored double-breasted blazer with six small gold buttons and shaped waist, pale sky blue cotton collared shirt, navy straight tailored trousers, dark brown leather penny loafers",
+  "keywords": "아이보리 더블 재킷 아이보리 더블 재킷·하늘색 셔츠·네이비 슬랙스 현대 왕자님 귀공자 남캐 사복 올드머니",
+  "image": "images/mw-059-prince.jpg"
+},
+{
+  "id": "MW-060",
+  "name": "실크 셔츠 나이트",
+  "wardrobe": "men",
+  "season": "가을",
+  "category": "클래식·올드머니",
+  "style": "올드머니",
+  "desc": "진주빛 실크 셔츠·블랙 하이웨이스트 슬랙스·실버 체인",
+  "prompt": "pearl gray silk open-collar long-sleeve shirt, black high-waisted pleated tailored trousers, black leather loafers, delicate silver chain necklace",
+  "keywords": "실크 셔츠 나이트 진주빛 실크 셔츠·블랙 하이웨이스트 슬랙스·실버 체인 현대 왕자님 귀공자 남캐 사복 올드머니",
+  "image": "images/mw-060-prince.jpg"
+},
+{
+  "id": "MW-061",
+  "name": "네이비 니트 귀공자",
+  "wardrobe": "men",
+  "season": "봄",
+  "category": "클래식·올드머니",
+  "style": "올드머니",
+  "desc": "배색 니트 재킷·흰 셔츠·크림 팬츠",
+  "prompt": "navy knit cardigan with thin ivory piping and small gold buttons, white cotton collared shirt, cream straight tailored trousers, dark brown suede loafers",
+  "keywords": "네이비 니트 귀공자 배색 니트 재킷·흰 셔츠·크림 팬츠 현대 왕자님 귀공자 남캐 사복 올드머니",
+  "image": "images/mw-061-prince.jpg"
+},
+{
+  "id": "MW-062",
+  "name": "롱코트 프린스",
+  "wardrobe": "men",
+  "season": "겨울",
+  "category": "클래식·올드머니",
+  "style": "올드머니",
+  "desc": "라이트그레이 벨티드 롱코트·아이보리 터틀넥·첼시 부츠",
+  "prompt": "light gray long wool wrap coat with matching waist belt, ivory fine knit turtleneck sweater, charcoal tailored trousers, black leather Chelsea ankle boots",
+  "keywords": "롱코트 프린스 라이트그레이 벨티드 롱코트·아이보리 터틀넥·첼시 부츠 현대 왕자님 귀공자 남캐 사복 올드머니",
+  "image": "images/mw-062-prince.jpg"
+},
+{
+  "id": "MW-063",
+  "name": "화이트 수트 데이",
+  "wardrobe": "men",
+  "season": "봄",
+  "category": "클래식·올드머니",
+  "style": "올드머니",
+  "desc": "크림 싱글 수트·연블루 오픈칼라 셔츠·로퍼",
+  "prompt": "cream tailored single-breasted blazer with tonal buttons, pale blue open-collar cotton shirt, cream pleated straight tailored trousers, dark brown leather loafers",
+  "keywords": "화이트 수트 데이 크림 싱글 수트·연블루 오픈칼라 셔츠·로퍼 현대 왕자님 귀공자 남캐 사복 올드머니",
+  "image": "images/mw-063-prince.jpg"
+},
+{
+  "id": "MW-064",
+  "name": "블루 스카프 셔츠",
+  "wardrobe": "men",
+  "season": "봄",
+  "category": "클래식·올드머니",
+  "style": "올드머니",
+  "desc": "흰 셔츠·블루 실크 스카프·그레이 투턱 슬랙스",
+  "prompt": "white cotton long-sleeve collared shirt with royal blue silk neck scarf tied at collar, medium gray double-pleated high-waisted tailored trousers, black leather loafers",
+  "keywords": "블루 스카프 셔츠 흰 셔츠·블루 실크 스카프·그레이 투턱 슬랙스 현대 왕자님 귀공자 남캐 사복 올드머니",
+  "image": "images/mw-064-prince.jpg",
+  "trims": [
+    {
+      "label": "실크 스카프",
+      "of": 0,
+      "color": "royal blue",
+      "type": "scarf"
+    }
+  ]
+},
+{
   "id": "MW-056",
   "name": "코발트 오프듀티",
   "wardrobe": "men",
