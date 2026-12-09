@@ -38,9 +38,9 @@ const CONCEPT_PALETTES = {
  '테일러드 프레피':['black','cobalt','ivory','wine','midnight','forest','charcoal','indigo','plum','burgundy','white','slate','cherry','navy'],
  '세일러 프레피':['black','ivory','navy','white','wine','cherry','babyblue','midnight','forest','plum','cream','slate','burgundy','charcoal'],
  '케이프 프레피':['ivory','cream','champagne','black','navy','wine','forest','babyblue','lilac','burgundy','camel','espresso','slate','plum'],
- '빈티지 프레피':['brown','navy','ivory','wine','forest','camel','cherry','slate','plum','cognac','skyblue','rust','cream','lilac'],
+ '빈티지 프레피':['brown','navy','black','ivory','forest','wine','camel','teal','rust','mustard','cream','cherry','plum','slate','cognac','charcoal'],
  '소프트 프레피':['skyblue','navy','cream','mint','babypink','lilac','cherry','cobalt','plum','white','pistachio','gray','wine'],
- '빈티지 로맨틱':['burgundy','cream','forest','brown','navy','rose','pink','plum','lilac','cognac','cherry','ivory','slate'],
+ '빈티지 로맨틱':['black','ivory','burgundy','cream','forest','green','emerald','rose','pink','mauve','plum','brown','cognac','cherry','navy','powderblue','teal','rust'],
  '페미닌':['rose','ivory','navy','plum','mint','skyblue','cherry','lilac','cream','wine','peach','pistachio','cobalt','babypink'],
  '긱시크 프레피':['forest','wine','mustard','navy','cream','camel','cognac','moss','oatmeal','slate','charcoal','rust','plum','babyblue','teal'],
  '맥블링 Y2K':['hotpink','babypink','babyblue','lilac','aqua','lime','lemon','white','silver','champagne','gold','purple','coral','turquoise','cherry','black'],
@@ -67,7 +67,7 @@ const CONCEPT_PALETTES = {
 };
 const CATEGORY_PALETTES = {'캐주얼·미니멀':'캐주얼','클래식·올드머니':'클래식','프레피':'프레피','스트리트·Y2K':'Y2K 스트리트웨어'};
 /* Styles whose palette is used as-is, without seasonal accents. */
-const FIXED_PALETTE_STYLES = ['테일러드 프레피','세일러 프레피','케이프 프레피','프린세스','프린스','모던 남성'];
+const FIXED_PALETTE_STYLES = ['테일러드 프레피','세일러 프레피','케이프 프레피','프린세스','프린스','모던 남성','빈티지 프레피','빈티지 로맨틱'];
 /* Leather/shoe tones shown first for shoes, belts and bags of a palette. */
 const ACCESSORY_PALETTES = {'프린세스':['ivory','nude','blush','cream','champagne','black','espresso','tan']};
 const SEASON_ACCENTS = {
@@ -80,10 +80,10 @@ const ACCESSORY_NEUTRALS = ['black','espresso','cognac','tan','white','ivory','b
 const LEG_NEUTRALS = ['white','black','cream','charcoal','gray','navy'];
 const DENIM_WASHES = ['lightwash','midwash','darkwash','black','ash','white','cream'];
 const PART_TYPES = [
- ['dress','원피스',/\b(?:dress(?!\s+shoes\b)|sundress)\b/i],
+ ['dress','원피스',/\b(?:dress(?!\s+shoes\b)|sundress|shirtdress)\b/i],
  ['outer','재킷 / 아우터',/\b(?:jacket|blazer|coat|blouson|suit|cape)\b/i],
  ['layer','가디건 / 레이어',/\b(?:cardigan|bolero|(?:sweater )?vest|hoodie)\b/i],
- ['top','상의',/\b(?:t-shirt|tee|shirt|blouse|camisoles?|tank top|turtleneck|sweater|sweatshirt|jersey|polo|undershirt|(?<![-\w])top(?!-handle))\b/i],
+ ['top','상의',/\b(?:t-shirt|tee|shirt|blouse|camisoles?|tank top|turtleneck|sweater|sweatshirt|jersey|polo|undershirt|(?<![-\w])(?<!standalone )top(?!-handle))\b/i],
  ['bottom','하의',/\b(?:miniskirt|skirt|shorts|pants|trousers|jeans|chinos)\b/i],
  ['shoes','신발',/\b(?:boots|sneakers|loafers|brogues|shoes|sandals|flats|heels|pumps)\b/i],
  ['leg','양말 / 레그웨어',/\b(?:socks|tights|thighhighs|leg warmers)\b/i],
@@ -105,7 +105,11 @@ function garmentParts(prompt,trims=[]){
    const lead=s.match(/^\s*(?:(?:over|under|with a)\s+)?/)[0];base+=lead.length;s=s.slice(lead.length);
    const hits=PART_TYPES.map(([type,label,re])=>({type,label,match:re.exec(s)})).filter(x=>x.match).sort((a,b)=>a.match.index-b.match.index);
    if(!hits.length)continue;
-   const h=hits[0], prefix=s.slice(0,h.match.index),start=base,end=base+h.match.index;
+   const h=hits[0];
+   // A dress's own skirt or matching belt described in a later clause is a detail, not a separate garment.
+   const prev=parts[parts.length-1];
+   if(prev&&prev.type==='dress'&&!/\b(?:separate|matching tartan|matching \w+ (?:skirt|shorts))\b/i.test(s)&&((h.type==='bottom'&&/\bwaist\b/i.test(s))||(h.type==='belt'&&/\bmatching belt\b/i.test(s))))continue;
+   const prefix=s.slice(0,h.match.index),start=base,end=base+h.match.index;
    const source=(prefix.match(new RegExp('\\b('+PART_COLOR_WORDS.join('|')+')\\b','gi'))||[]).join(' / ');
    parts.push({id:'part-'+parts.length,type:h.type,label:h.label,noun:h.match[0],start,end,phraseEnd:base+s.length,source,phrase:s.trim()});
   }
