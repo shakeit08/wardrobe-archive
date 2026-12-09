@@ -14,7 +14,7 @@ const rgba=new Uint8ClampedArray([100,80,80,255,110,90,90,255,250,250,250,255,10
 {const o=OUTFITS.find(o=>o.id==='WW-047');assert.equal(garmentParts(o.prompt,o.trims).at(-1).type,'shoes');}
 {const o=OUTFITS.find(o=>o.id==='MW-060'),p=garmentParts(o.prompt,o.trims);assert(partPrompt(o.prompt,p,{[p[0].id]:'navy'}).startsWith('navy silk open-collar'));}
 for(const o of OUTFITS)if(o.palette)for(const part of garmentParts(o.prompt,o.trims))assert(partPalette(part,o).length>=12,o.id);
-{const T=id=>garmentParts(OUTFITS.find(o=>o.id===id).prompt).map(x=>x.type).join();assert.equal(T('WW-063'),'dress,shoes');assert.equal(T('WW-070'),'dress,top,shoes');assert.equal(T('WW-057'),'dress,hat,shoes');assert.equal(T('WW-053'),'outer,bottom,shoes');}
+{const T=id=>garmentParts(OUTFITS.find(o=>o.id===id).prompt).map(x=>x.type).join();assert.equal(T('WW-067'),'dress,scarf,shoes');assert.equal(T('MW-072'),'outer,layer,top,bottom,shoes,bag');assert.equal(T('MW-075'),'outer,top,bottom,belt,shoes');assert.equal(T('MW-073'),'outer,top,bottom,shoes,belt');assert.equal(T('WW-063'),'dress,shoes');assert.equal(T('WW-070'),'dress,top,shoes');assert.equal(T('WW-057'),'dress,hat,shoes');assert.equal(T('WW-053'),'outer,bottom,shoes');}
 s='white and navy low-top sneakers';assert.equal(garmentParts(s)[0].type,'shoes');
 // Preset masks: one label PNG per outfit with an image; labels map to parser order.
 const zlib=require('node:zlib');

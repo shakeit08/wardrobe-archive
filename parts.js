@@ -40,6 +40,8 @@ const CONCEPT_PALETTES = {
  '케이프 프레피':['ivory','cream','champagne','black','navy','wine','forest','babyblue','lilac','burgundy','camel','espresso','slate','plum'],
  '빈티지 프레피':['brown','navy','black','ivory','forest','wine','camel','teal','rust','mustard','cream','cherry','plum','slate','cognac','charcoal'],
  '소프트 프레피':['skyblue','navy','cream','mint','babypink','lilac','cherry','cobalt','plum','white','pistachio','gray','wine'],
+ '레트로 남성 클래식':['black','charcoal','camel','brown','espresso','cognac','navy','midnight','oxblood','burgundy','cherry','forest','olive','cream','ivory','taupe','slate','rust'],
+ '레트로 남성 캐주얼':['black','charcoal','olive','khaki','sand','cream','ivory','brown','cognac','navy','indigo','burgundy','forest','green','rust','mustard','taupe','skyblue'],
  '빈티지 로맨틱':['black','ivory','burgundy','cream','forest','green','emerald','rose','pink','mauve','plum','brown','cognac','cherry','navy','powderblue','teal','rust'],
  '페미닌':['rose','ivory','navy','plum','mint','skyblue','cherry','lilac','cream','wine','peach','pistachio','cobalt','babypink'],
  '긱시크 프레피':['forest','wine','mustard','navy','cream','camel','cognac','moss','oatmeal','slate','charcoal','rust','plum','babyblue','teal'],
@@ -67,7 +69,7 @@ const CONCEPT_PALETTES = {
 };
 const CATEGORY_PALETTES = {'캐주얼·미니멀':'캐주얼','클래식·올드머니':'클래식','프레피':'프레피','스트리트·Y2K':'Y2K 스트리트웨어'};
 /* Styles whose palette is used as-is, without seasonal accents. */
-const FIXED_PALETTE_STYLES = ['테일러드 프레피','세일러 프레피','케이프 프레피','프린세스','프린스','모던 남성','빈티지 프레피','빈티지 로맨틱'];
+const FIXED_PALETTE_STYLES = ['테일러드 프레피','세일러 프레피','케이프 프레피','프린세스','프린스','모던 남성','빈티지 프레피','빈티지 로맨틱','레트로 남성 클래식','레트로 남성 캐주얼'];
 /* Leather/shoe tones shown first for shoes, belts and bags of a palette. */
 const ACCESSORY_PALETTES = {'프린세스':['ivory','nude','blush','cream','champagne','black','espresso','tan']};
 const SEASON_ACCENTS = {
@@ -80,10 +82,10 @@ const ACCESSORY_NEUTRALS = ['black','espresso','cognac','tan','white','ivory','b
 const LEG_NEUTRALS = ['white','black','cream','charcoal','gray','navy'];
 const DENIM_WASHES = ['lightwash','midwash','darkwash','black','ash','white','cream'];
 const PART_TYPES = [
- ['dress','원피스',/\b(?:dress(?!\s+shoes\b)|sundress|shirtdress)\b/i],
- ['outer','재킷 / 아우터',/\b(?:jacket|blazer|coat|blouson|suit|cape)\b/i],
+ ['dress','원피스',/\b(?:(?:shirt )?dress(?!\s+shoes\b)|sundress|shirtdress)\b/i],
+ ['outer','재킷 / 아우터',/\b(?:(?:shirt )?jacket|blazer|(?:over)?coat|blouson|bomber|suit|cape)\b/i],
  ['layer','가디건 / 레이어',/\b(?:cardigan|bolero|(?:sweater )?vest|hoodie)\b/i],
- ['top','상의',/\b(?:t-shirt|tee|shirt|blouse|camisoles?|tank top|turtleneck|sweater|sweatshirt|jersey|polo|undershirt|(?<![-\w])(?<!standalone )top(?!-handle))\b/i],
+ ['top','상의',/\b(?:knit(?=\s*$)|t-shirt|tee|shirt(?! dress| jacket)|blouse|camisoles?|tank top|turtleneck|sweater|sweatshirt|jersey|polo|undershirt|(?<![-\w])(?<!standalone |low |high )top(?!-handle))\b/i],
  ['bottom','하의',/\b(?:miniskirt|skirt|shorts|pants|trousers|jeans|chinos)\b/i],
  ['shoes','신발',/\b(?:boots|sneakers|loafers|brogues|shoes|sandals|flats|heels|pumps)\b/i],
  ['leg','양말 / 레그웨어',/\b(?:socks|tights|thighhighs|leg warmers)\b/i],
@@ -97,12 +99,12 @@ const PART_COLOR_WORDS = [...new Set([...COLOR_WORDS,...Object.values(PART_COLOR
 function garmentParts(prompt,trims=[]){
  const parts=[];
  // Keep offsets into the original prompt, including layered garments in one tag.
- const chunks=prompt.matchAll(/[^,]+/g);
+ const chunks=prompt.matchAll(/[^,;.]+/g);
  for(const chunk of chunks){
   const clauses=chunk[0].matchAll(/(?:(?!\s(?:over|under|with a)\s).)+/g);
   for(const clause of clauses){
    let s=clause[0],base=chunk.index+clause.index;
-   const lead=s.match(/^\s*(?:(?:over|under|with a)\s+)?/)[0];base+=lead.length;s=s.slice(lead.length);
+   const lead=s.match(/^\s*(?:(?:over|under|with a|separate)\s+)?/)[0];base+=lead.length;s=s.slice(lead.length);
    const hits=PART_TYPES.map(([type,label,re])=>({type,label,match:re.exec(s)})).filter(x=>x.match).sort((a,b)=>a.match.index-b.match.index);
    if(!hits.length)continue;
    const h=hits[0];
@@ -115,7 +117,7 @@ function garmentParts(prompt,trims=[]){
   }
  }
  // Distinguish repeated layers (outer shirt / undershirt, tights / leg warmers).
- const names={'cape':'케이프','dress':'원피스','sundress':'원피스','jacket':'재킷','blazer':'블레이저','coat':'코트','cardigan':'가디건','bolero':'볼레로','hoodie':'후디','vest':'베스트','sweater vest':'니트 베스트','t-shirt':'티셔츠','tee':'티셔츠','shirt':'셔츠','blouse':'블라우스','camisole':'캐미솔','camisoles':'캐미솔','tank top':'탱크톱','turtleneck':'터틀넥','sweater':'니트','polo':'폴로','undershirt':'이너','miniskirt':'미니스커트','skirt':'스커트','shorts':'반바지','pants':'팬츠','trousers':'슬랙스','jeans':'데님','chinos':'치노','socks':'양말','tights':'타이츠','leg warmers':'레그워머','belt':'벨트','scarf':'목도리','necktie':'넥타이','tie':'타이','headband':'헤어밴드','hair clips':'헤어핀','hair ribbon':'헤어리본'};
+ const names={'cape':'케이프','overcoat':'코트','bomber':'봄버','shirt jacket':'셔츠 재킷','shirt dress':'셔츠 원피스','shirtdress':'셔츠 원피스','knit':'니트','dress':'원피스','sundress':'원피스','jacket':'재킷','blazer':'블레이저','coat':'코트','cardigan':'가디건','bolero':'볼레로','hoodie':'후디','vest':'베스트','sweater vest':'니트 베스트','t-shirt':'티셔츠','tee':'티셔츠','shirt':'셔츠','blouse':'블라우스','camisole':'캐미솔','camisoles':'캐미솔','tank top':'탱크톱','turtleneck':'터틀넥','sweater':'니트','polo':'폴로','undershirt':'이너','miniskirt':'미니스커트','skirt':'스커트','shorts':'반바지','pants':'팬츠','trousers':'슬랙스','jeans':'데님','chinos':'치노','socks':'양말','tights':'타이츠','leg warmers':'레그워머','belt':'벨트','scarf':'목도리','necktie':'넥타이','tie':'타이','headband':'헤어밴드','hair clips':'헤어핀','hair ribbon':'헤어리본'};
  const counts={};
  for(const p of parts){p.label=names[p.noun.toLowerCase()]||p.label;counts[p.label]=(counts[p.label]||0)+1;if(counts[p.label]>1)p.label+=' '+counts[p.label];}
  // Trim parts (collar, ribbon, cuffs) recolor every mention of their color inside the parent garment's tag.
