@@ -54,10 +54,10 @@ const OUTFITS = [
   "season": "봄",
   "category": "클래식·올드머니",
   "style": "빈티지 로맨틱",
-  "desc": "레드 꽃무늬 자카드 셔츠·롱 플리츠·스트라이프 스카프",
-  "prompt": "deep red tonal floral jacquard loose elbow sleeve collared blouse, matching red jacquard pleated ankle length skirt, small ivory and charcoal striped silk neck scarf laid separately, black T-strap low heels",
-  "keywords": "레드 자카드 살롱 레드 꽃무늬 자카드 셔츠·롱 플리츠·스트라이프 스카프 여성복 빈티지 로맨틱 레트로",
-  "image": "images/ww-067-romantic.jpg"
+  "desc": "레드 꽃무늬 자카드 허리끈 셔츠 원피스·스트라이프 스카프",
+  "prompt": "red tonal floral jacquard midi shirt dress with loose elbow-length dolman sleeves, pointed collar, softly pleated full skirt and matching fabric waist sash tied at the side, ivory and charcoal striped silk neck scarf, black T-strap low heels",
+  "keywords": "레드 자카드 살롱 레드 꽃무늬 자카드 원피스 허리끈 벨티드 셔츠 원피스 스트라이프 스카프 여성복 빈티지 로맨틱 레트로",
+  "image": "images/ww-067-dress-v2.jpg"
 },
 {
   "id": "WW-068",
