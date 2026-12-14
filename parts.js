@@ -86,8 +86,8 @@ const PART_TYPES = [
  ['outer','재킷 / 아우터',/\b(?:(?:shirt )?jacket|blazer|(?:over)?coat|blouson|bomber|suit|cape)\b/i],
  ['layer','가디건 / 레이어',/\b(?:cardigan|bolero|(?:sweater )?vest|hoodie)\b/i],
  ['top','상의',/\b(?:knit(?=\s*$)|t-shirt|tee|shirt(?! dress| jacket)|blouse|camisoles?|tank top|turtleneck|sweater|sweatshirt|jersey|polo|undershirt|(?<![-\w])(?<!standalone |low |high )top(?!-handle))\b/i],
- ['bottom','하의',/\b(?:miniskirt|skirt|shorts|pants|trousers|jeans|chinos)\b/i],
- ['shoes','신발',/\b(?:boots|sneakers|loafers|brogues|shoes|sandals|flats|heels|pumps)\b/i],
+ ['bottom','하의',/\b(?:miniskirt|skirt|shorts|sweatpants|pants|trousers|jeans|chinos)\b/i],
+ ['shoes','신발',/\b(?:boots|sneakers|loafers|brogues|shoes|sandals|slippers|flats|heels|pumps)\b/i],
  ['leg','양말 / 레그웨어',/\b(?:socks|tights|thighhighs|leg warmers)\b/i],
  ['bag','가방',/\b(?:bag|handbag|backpack|satchel|purse)\b/i],
  ['scarf','목도리 / 타이',/\b(?:scarf|necktie|tie|choker)\b/i],
@@ -117,7 +117,7 @@ function garmentParts(prompt,trims=[]){
   }
  }
  // Distinguish repeated layers (outer shirt / undershirt, tights / leg warmers).
- const names={'cape':'케이프','overcoat':'코트','bomber':'봄버','shirt jacket':'셔츠 재킷','shirt dress':'셔츠 원피스','shirtdress':'셔츠 원피스','knit':'니트','dress':'원피스','sundress':'원피스','jacket':'재킷','blazer':'블레이저','coat':'코트','cardigan':'가디건','bolero':'볼레로','hoodie':'후디','vest':'베스트','sweater vest':'니트 베스트','t-shirt':'티셔츠','tee':'티셔츠','shirt':'셔츠','blouse':'블라우스','camisole':'캐미솔','camisoles':'캐미솔','tank top':'탱크톱','turtleneck':'터틀넥','sweater':'니트','polo':'폴로','undershirt':'이너','miniskirt':'미니스커트','skirt':'스커트','shorts':'반바지','pants':'팬츠','trousers':'슬랙스','jeans':'데님','chinos':'치노','socks':'양말','tights':'타이츠','leg warmers':'레그워머','belt':'벨트','scarf':'목도리','necktie':'넥타이','tie':'타이','headband':'헤어밴드','hair clips':'헤어핀','hair ribbon':'헤어리본'};
+ const names={'cape':'케이프','sweatpants':'트레이닝 팬츠','slippers':'슬리퍼','overcoat':'코트','bomber':'봄버','shirt jacket':'셔츠 재킷','shirt dress':'셔츠 원피스','shirtdress':'셔츠 원피스','knit':'니트','dress':'원피스','sundress':'원피스','jacket':'재킷','blazer':'블레이저','coat':'코트','cardigan':'가디건','bolero':'볼레로','hoodie':'후디','vest':'베스트','sweater vest':'니트 베스트','t-shirt':'티셔츠','tee':'티셔츠','shirt':'셔츠','blouse':'블라우스','camisole':'캐미솔','camisoles':'캐미솔','tank top':'탱크톱','turtleneck':'터틀넥','sweater':'니트','polo':'폴로','undershirt':'이너','miniskirt':'미니스커트','skirt':'스커트','shorts':'반바지','pants':'팬츠','trousers':'슬랙스','jeans':'데님','chinos':'치노','socks':'양말','tights':'타이츠','leg warmers':'레그워머','belt':'벨트','scarf':'목도리','necktie':'넥타이','tie':'타이','headband':'헤어밴드','hair clips':'헤어핀','hair ribbon':'헤어리본'};
  const counts={};
  for(const p of parts){p.label=names[p.noun.toLowerCase()]||p.label;counts[p.label]=(counts[p.label]||0)+1;if(counts[p.label]>1)p.label+=' '+counts[p.label];}
  // Trim parts (collar, ribbon, cuffs) recolor every mention of their color inside the parent garment's tag.
